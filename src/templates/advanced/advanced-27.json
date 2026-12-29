@@ -1,0 +1,85 @@
+{
+  "id": "advanced-27",
+  "name": "Engineering Team Dark",
+  "category": "technology",
+  "level": "advanced",
+  "audience": ["corporate", "individual"],
+  "tags": ["engineering", "tech", "dark", "developer", "code"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Kai Zhang" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Senior Software Engineer" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Neon Systems" },
+    { "key": "team", "label": "Team", "type": "text", "placeholder": "Platform Engineering" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "kai@neonsystems.io" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Portfolio / Website", "type": "url", "placeholder": "https://kai.dev" },
+    { "key": "photo", "label": "Avatar", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "GitHub Profile / Project URL", "type": "url", "placeholder": "https://github.com/kaizhang" },
+    { "key": "bannerImage", "label": "Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://neonsystems.io/open-source" },
+    { "key": "social_github", "label": "GitHub", "type": "social" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_discord", "label": "Discord", "type": "social" },
+    { "key": "disclaimer", "label": "Footer Note", "type": "textarea", "default": "This email may contain confidential information. Please do not share or forward without permission." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:16px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 76, "height": 76, "alt": "Avatar" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding:0;border-left:3px solid #00ff9f;padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:Courier New, monospace;font-size:16px;font-weight:bold;color:#00ff9f;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:Courier New, monospace;font-size:12px;color:#aaaaaa;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:Courier New, monospace;font-size:11px;color:#555555;margin:0 0 8px 0;", "separator": " / ", "nextFieldKey": "team" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:Courier New, monospace;font-size:11px;color:#bbbbbb;margin:5px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:Courier New, monospace;font-size:11px;color:#00ff9f;margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "$ view --portfolio", "bg": "#0d1117", "color": "#00ff9f", "paddingV": 7, "paddingH": 14, "marginTop": 10 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 60, "linkFieldKey": "bannerUrl", "marginTop": 10 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#666666", "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#00ff9f",
+    "secondaryColor": "#0d1117",
+    "fontFamily": "Courier New, monospace",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#333333",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "#0d1117",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

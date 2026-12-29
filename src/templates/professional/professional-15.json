@@ -1,0 +1,78 @@
+{
+  "id": "professional-15",
+  "name": "Sales Director",
+  "category": "sales",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["sales", "director", "revenue", "photo", "cta", "bold"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Marcus Webb" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Director of Sales" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Velocity Sales Group" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "marcus@velocitysales.com" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://velocitysales.com" },
+    { "key": "ctaUrl", "label": "Book a Meeting URL", "type": "url", "placeholder": "https://calendly.com/marcuswebb" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "85", "style": "padding-right:14px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 85, "height": 85, "alt": "Profile Photo", "style": "border-radius:6px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:#1a1a1a;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#666666;margin:0 0 7px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "prefix": "M: " } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "prefix": "O: " } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 7 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Book a Meeting", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 8, "paddingH": 18, "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#dc2626",
+    "secondaryColor": "#b91c1c",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fee2e2",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

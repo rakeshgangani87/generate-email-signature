@@ -1,0 +1,69 @@
+{
+  "id": "standard-36",
+  "name": "PR & Communications",
+  "category": "agency",
+  "level": "standard",
+  "audience": ["agency", "corporate", "individual"],
+  "tags": ["pr", "communications", "media", "photo", "logo", "social"],
+  "fields": [
+    { "key": "logo", "label": "Agency Logo", "type": "image", "accept": ["logo"] },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jordan Lee", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "PR Director", "maxLength": 80 },
+    { "key": "company", "label": "Agency Name", "type": "text", "placeholder": "Momentum PR", "maxLength": 80 },
+    { "key": "email", "label": "Press Inquiries Email", "type": "email", "required": true, "placeholder": "press@momentum-pr.com" },
+    { "key": "phone", "label": "Press Line", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "social_twitter", "label": "Twitter / X", "type": "social" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "480" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-right:14px;", "valign": "top" },
+            "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile photo" } }]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "logo", "width": 120, "height": 36, "alt": "Agency Logo", "style": "display:block;margin-bottom:6px;" } },
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "separator": " · ", "nextFieldKey": "company", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "prefix": "Press: ", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [{ "type": "social" }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#dc2626",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fecaca",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

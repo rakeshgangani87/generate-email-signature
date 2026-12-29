@@ -1,0 +1,71 @@
+{
+  "id": "professional-22",
+  "name": "Agency Creative Director",
+  "category": "agency",
+  "level": "professional",
+  "audience": ["agency", "individual", "freelancer"],
+  "tags": ["creative", "agency", "director", "design", "bold"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jordan Lee" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Creative Director" },
+    { "key": "company", "label": "Agency Name", "type": "text", "placeholder": "Studio Bold" },
+    { "key": "department", "label": "Department", "type": "text", "placeholder": "Brand & Creative" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "jordan@studiobold.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Portfolio / Website", "type": "url", "placeholder": "https://studiobold.com" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "ctaUrl", "label": "CTA Link", "type": "url", "placeholder": "https://calendly.com/jordan" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_behance", "label": "Behance", "type": "social" },
+    { "key": "social_dribbble", "label": "Dribbble", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "80", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile", "style": "border-radius:4px;border:3px solid {styles.primaryColor};" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "border-left:4px solid {styles.primaryColor};padding-left:16px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:900;color:#1a1a1a;margin:0 0 1px 0;letter-spacing:-0.5px;text-transform:uppercase;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};font-weight:700;margin:0 0 1px 0;letter-spacing:1px;text-transform:uppercase;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#666666;margin:0 0 8px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:6px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Portfolio", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 18, "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#ff3c00",
+    "secondaryColor": "#1a1a1a",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#eeeeee",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

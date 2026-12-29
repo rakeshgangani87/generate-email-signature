@@ -1,0 +1,100 @@
+{
+  "id": "simple-33",
+  "name": "Hospitality Service",
+  "category": "hospitality",
+  "level": "simple",
+  "audience": ["individual", "corporate"],
+  "tags": ["hospitality", "hotel", "service"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Marie Dupont", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Concierge", "default": "Concierge", "maxLength": 80 },
+    { "key": "company", "label": "Property Name", "type": "text", "placeholder": "The Grand Hotel", "default": "The Grand Hotel", "maxLength": 80 },
+    { "key": "address", "label": "Address", "type": "text", "placeholder": "123 Main St, City, State", "maxLength": 120 },
+    { "key": "phone", "label": "Reservations", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "marie@grandhotel.com" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://grandhotel.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "460" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "jobTitle", "separator": " · ", "nextFieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "address", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:6px 0;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "prefix": "Reservations: ", "style": "font-size:13px;font-weight:bold;color:#333333;font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "website", "href": "{website}", "prefix": " · ", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#b45309",
+    "secondaryColor": "#78716c",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fef3c7",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

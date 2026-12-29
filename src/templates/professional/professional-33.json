@@ -1,0 +1,73 @@
+{
+  "id": "professional-33",
+  "name": "Data Scientist",
+  "category": "tech",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["data", "ml", "ai", "engineer", "analytics"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Yuki Tanaka" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Principal Data Scientist" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "DataSphere Inc." },
+    { "key": "department", "label": "Team", "type": "text", "placeholder": "Applied AI Research" },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "Ph.D., AWS Certified ML" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "yuki@datasphere.io" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website / Portfolio", "type": "url", "placeholder": "https://datasphere.io" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Research / Projects Link", "type": "url", "placeholder": "https://github.com/yuki" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_github", "label": "GitHub", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "80", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "alt": "Profile", "style": "border-radius:8px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:10px;color:{styles.primaryColor};font-weight:600;letter-spacing:0.5px;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#777777;font-style:italic;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:700;color:{styles.secondaryColor};margin:0 0 10px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:6px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Projects", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0070f3",
+    "secondaryColor": "#0a0a0a",
+    "fontFamily": "Courier New, monospace",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#e0e0e0",
+    "dividerStyle": "dashed",
+    "photoShape": "rounded",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

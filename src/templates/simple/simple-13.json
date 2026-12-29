@@ -1,0 +1,64 @@
+{
+  "id": "simple-13",
+  "name": "Student Job Seeker",
+  "category": "education",
+  "level": "simple",
+  "audience": ["student-job-seeker", "individual"],
+  "tags": ["student", "job-seeker", "academic"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Chris Park", "maxLength": 60},
+    {"key": "university", "label": "University", "type": "text", "placeholder": "State University", "maxLength": 80},
+    {"key": "graduationYear", "label": "Graduation Year", "type": "text", "placeholder": "2025", "maxLength": 20},
+    {"key": "jobTitle", "label": "Seeking Role", "type": "text", "placeholder": "Software Engineer Intern", "maxLength": 80},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "cpark@university.edu"},
+    {"key": "linkedinUrl", "label": "LinkedIn", "type": "url", "placeholder": "https://linkedin.com/in/cpark"}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "440"},
+    "children": [
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:3px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:2px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "jobTitle", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "graduationYear", "prefix": "Expected Graduation: ", "separator": " · ", "nextFieldKey": "university", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [{"type": "divider"}]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "children": [
+          {"type": "text", "attrs": {"fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "linkedinUrl", "href": "{linkedinUrl}", "prefix": " · ", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0369a1",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dbeafe",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]}
+}

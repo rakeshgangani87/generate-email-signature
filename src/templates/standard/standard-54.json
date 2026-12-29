@@ -1,0 +1,65 @@
+{
+  "id": "standard-54",
+  "name": "Dental Hygienist",
+  "category": "healthcare",
+  "level": "standard",
+  "audience": ["individual", "healthcare"],
+  "tags": ["dental", "hygienist", "healthcare", "medical"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Sarah Kim, RDH" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Registered Dental Hygienist" },
+    { "key": "company", "label": "Practice Name", "type": "text", "placeholder": "Bright Smile Dental" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "sarah@brightsmile.com" },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Book Appointment", "type": "url", "placeholder": "https://brightsmile.com/book" },
+    { "key": "address", "label": "Office Address", "type": "text", "placeholder": "456 Oak Ave, Suite 200, Chicago, IL" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding:0 12px 0 0;border-right:2px solid {styles.primaryColor};" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:{styles.primaryColor};margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:{styles.secondaryColor};margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:12px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};font-weight:bold;margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 5 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#06b6d4",
+    "secondaryColor": "#0891b2",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#cffafe",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle"] }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "professional-25",
+  "name": "Investment Banker",
+  "category": "finance",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["finance", "banking", "investment", "wall-street", "corporate"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Alexander Burke" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Managing Director" },
+    { "key": "company", "label": "Firm", "type": "text", "placeholder": "Meridian Capital Group" },
+    { "key": "department", "label": "Division", "type": "text", "placeholder": "M&A Advisory" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "aburke@meridiancapital.com" },
+    { "key": "phone", "label": "Direct", "type": "phone", "placeholder": "+1 212 000 0000" },
+    { "key": "officePhone", "label": "Office", "type": "phone", "placeholder": "+1 212 111 0000" },
+    { "key": "website", "label": "Firm Website", "type": "url", "placeholder": "https://meridiancapital.com" },
+    { "key": "address", "label": "Office Address", "type": "text", "placeholder": "280 Park Avenue, New York, NY 10017" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "disclaimer", "label": "Regulatory Disclaimer", "type": "textarea", "default": "This communication is for informational purposes only and does not constitute investment advice or an offer to buy or sell securities." },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "background-color:{styles.secondaryColor};padding:14px 18px;width:200px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 65, "height": 65, "alt": "Profile", "style": "border-radius:2px;border:2px solid {styles.primaryColor};margin-bottom:10px;" } },
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:13px;font-weight:bold;color:#ffffff;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};font-weight:600;margin:0 0 1px 0;letter-spacing:0.5px;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:10px;color:#aaaaaa;margin:0 0 8px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;font-weight:bold;color:#cccccc;margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding:14px 0 14px 18px;border-left:3px solid {styles.primaryColor};" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 3px 0;", "prefix": "D: " } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 3px 0;", "prefix": "O: " } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0 0 3px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0 0 3px 0;", "href": "https:" } },
+              { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;margin:0;" } },
+              { "type": "social", "attrs": { "iconSize": 16, "iconSpacing": 5, "paddingTop": 10 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 9, "color": "#aaaaaa", "marginTop": 14 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#c9a84c",
+    "secondaryColor": "#1c2b3a",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

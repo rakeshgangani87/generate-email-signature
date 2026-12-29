@@ -1,0 +1,87 @@
+{
+  "id": "advanced-28",
+  "name": "Social Enterprise / Impact",
+  "category": "nonprofit",
+  "level": "advanced",
+  "audience": ["nonprofit", "individual", "corporate"],
+  "tags": ["social-enterprise", "impact", "sustainability", "mission", "purpose"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Priya Nair" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Chief Impact Officer" },
+    { "key": "company", "label": "Organization", "type": "text", "placeholder": "BrightPath Impact" },
+    { "key": "mission", "label": "Mission Statement (short)", "type": "text", "placeholder": "Empowering communities through sustainable innovation" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "priya@brightpathimpact.org" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://brightpathimpact.org" },
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Donate / Partner URL", "type": "url", "placeholder": "https://brightpathimpact.org/give" },
+    { "key": "bannerImage", "label": "Impact Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://brightpathimpact.org/impact-report" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "default": "BrightPath Impact is a registered social enterprise. All donations are tax-deductible where applicable." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:16px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:#333333;margin:0 0 4px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "mission", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#666666;font-style:italic;margin:0 0 8px 0;border-left:3px solid {styles.primaryColor};padding-left:8px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:5px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Support Our Mission", "bg": "#2e7d32", "color": "#ffffff", "paddingV": 8, "paddingH": 16, "marginTop": 10 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 12 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#2e7d32",
+    "secondaryColor": "#66bb6a",
+    "fontFamily": "Trebuchet MS, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#c8e6c9",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

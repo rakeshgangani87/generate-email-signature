@@ -1,0 +1,78 @@
+{
+  "id": "professional-16",
+  "name": "Management Consultant",
+  "category": "consulting",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["consultant", "management", "strategy", "corporate", "professional"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "David Chen, MBA" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Strategy Consultant" },
+    { "key": "company", "label": "Firm", "type": "text", "placeholder": "Apex Advisory Group" },
+    { "key": "department", "label": "Practice Area", "type": "text", "placeholder": "Digital Transformation" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "d.chen@apexadvisory.com" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://apexadvisory.com" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Calendly / Meeting Link", "type": "url", "placeholder": "https://calendly.com/david" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 75, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding:0 14px 0 0;border-right:3px solid {styles.primaryColor};" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:{styles.secondaryColor};margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-left:14px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 4px 0;" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 2 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Schedule a Call", "bg": "#1e3a5f", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e3a5f",
+    "secondaryColor": "#2d5986",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dde6f0",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "mono",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

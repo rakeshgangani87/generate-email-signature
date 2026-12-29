@@ -1,0 +1,75 @@
+{
+  "id": "professional-30",
+  "name": "Construction Project Manager",
+  "category": "construction",
+  "level": "professional",
+  "audience": ["corporate", "individual", "small-business"],
+  "tags": ["construction", "project-manager", "engineering", "building", "infrastructure"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Derek Okafor" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Project Manager" },
+    { "key": "credentials", "label": "Certifications", "type": "text", "placeholder": "PMP, LEED AP" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Ironclad Construction Group" },
+    { "key": "department", "label": "Division", "type": "text", "placeholder": "Commercial Projects" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "d.okafor@ironclad.com" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://ironcladcg.com" },
+    { "key": "address", "label": "Office Address", "type": "text", "placeholder": "400 Industrial Blvd, Chicago, IL 60607" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "85", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 75, "alt": "Profile Photo", "style": "border-radius:4px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "border-top:3px solid {styles.primaryColor};padding-top:10px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:10px;color:{styles.primaryColor};font-weight:700;letter-spacing:0.5px;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:700;color:{styles.secondaryColor};margin:0 0 10px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:6px 0 2px 0;", "prefix": "M: " } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 2px 0;", "prefix": "O: " } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#f4a300",
+    "secondaryColor": "#1c1c1c",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

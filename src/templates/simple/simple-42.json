@@ -1,0 +1,99 @@
+{
+  "id": "simple-42",
+  "name": "Podcast Host",
+  "category": "media",
+  "level": "simple",
+  "audience": ["individual", "freelancer"],
+  "tags": ["podcast", "media", "creator"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Sam Rivers", "maxLength": 60 },
+    { "key": "podcastName", "label": "Podcast Name", "type": "text", "required": true, "placeholder": "The Deep Dive Podcast", "maxLength": 100 },
+    { "key": "tagline", "label": "Tagline", "type": "text", "placeholder": "New episodes every Tuesday", "maxLength": 100 },
+    { "key": "podcastUrl", "label": "Listen Link", "type": "url", "placeholder": "https://deepdive.fm", "default": "https://deepdive.fm" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "sam@deepdive.fm" },
+    { "key": "twitterUrl", "label": "Twitter / X", "type": "url", "placeholder": "https://x.com/samrivers" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "440" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:2px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "podcastName", "style": "font-size:14px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-style:italic;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "tagline", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:5px 0;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "podcastUrl", "href": "{podcastUrl}", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "twitterUrl", "href": "{twitterUrl}", "prefix": " · ", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7c3aed",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "'Trebuchet MS', Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#ddd6fe",
+    "dividerStyle": "dashed",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

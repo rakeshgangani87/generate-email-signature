@@ -1,0 +1,74 @@
+{
+  "id": "standard-11",
+  "name": "Logo Only Large",
+  "category": "small-business",
+  "level": "standard",
+  "audience": ["small-business", "corporate", "agency"],
+  "tags": ["logo-only", "no-photo", "two-column", "social"],
+  "fields": [
+    { "key": "logo", "label": "Company Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Taylor Kim", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Account Director", "maxLength": 80 },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "BrandCo", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "taylor@brandco.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://brandco.com" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "500" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "160", "valign": "middle", "style": "padding-right:16px;border-right:1px solid {styles.dividerColor};" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "logo", "width": 140, "height": 48, "alt": "Company Logo" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:16px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-top:2px;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;padding-top:6px;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "prefix": " · ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:176px;" },
+            "children": [{ "type": "social" }]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e40af",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Calibri, Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dbeafe",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "iconStyle", "spacing"]
+  }
+}

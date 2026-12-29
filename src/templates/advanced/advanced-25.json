@@ -1,0 +1,86 @@
+{
+  "id": "advanced-25",
+  "name": "Luxury Brand Executive",
+  "category": "retail",
+  "level": "advanced",
+  "audience": ["corporate", "individual"],
+  "tags": ["luxury", "dark", "elegant", "premium", "retail"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Isabelle Fontaine" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Brand Director" },
+    { "key": "company", "label": "Brand Name", "type": "text", "placeholder": "Maison Élite" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "isabelle@maisonelite.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+33 1 55 00 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://maisonelite.com" },
+    { "key": "photo", "label": "Portrait", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Collection URL", "type": "url", "placeholder": "https://maisonelite.com/collection" },
+    { "key": "bannerImage", "label": "Campaign Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Campaign Link", "type": "url", "placeholder": "https://maisonelite.com/campaign" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_pinterest", "label": "Pinterest", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "default": "This email and any attachments are confidential and intended solely for the recipient." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "background-color:#1c1c1e;padding:16px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Portrait" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 10 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "background-color:#111111;padding:16px 20px;border-left:2px solid #c9a84c;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:17px;font-weight:bold;color:#f5f0e8;margin:0 0 2px 0;letter-spacing:1px;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#c9a84c;margin:0 0 2px 0;text-transform:uppercase;letter-spacing:2px;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;margin:0 0 12px 0;text-transform:uppercase;letter-spacing:3px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#cccccc;margin:6px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#cccccc;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#c9a84c;margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Collection", "bg": "#c9a84c", "color": "#111111", "paddingV": 8, "paddingH": 18, "marginTop": 12 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "background-color:#111111;padding:0 16px 12px;" },
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 0 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 9, "color": "#555555", "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#c9a84c",
+    "secondaryColor": "#f5f0e8",
+    "fontFamily": "Georgia, serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#333333",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 12,
+    "backgroundColor": "#111111",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

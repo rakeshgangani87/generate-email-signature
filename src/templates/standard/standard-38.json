@@ -1,0 +1,62 @@
+{
+  "id": "standard-38",
+  "name": "Mortgage Broker",
+  "category": "finance",
+  "level": "standard",
+  "audience": ["individual", "small-business"],
+  "tags": ["mortgage", "finance", "real-estate", "photo", "logo"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "logo", "label": "Company Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Derek Nguyen", "maxLength": 60 },
+    { "key": "nmlsNumber", "label": "NMLS Number", "type": "text", "placeholder": "NMLS# 123456", "maxLength": 30 },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Mortgage Loan Officer", "maxLength": 80 },
+    { "key": "company", "label": "Lender Name", "type": "text", "placeholder": "HomeFirst Lending", "maxLength": 80 },
+    { "key": "phone", "label": "Direct Line", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "derek@homefirst.com" },
+    { "key": "applyUrl", "label": "Apply URL", "type": "url", "placeholder": "https://apply.homefirst.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "500" },
+    "children": [{
+      "type": "row",
+      "children": [
+        {
+          "type": "column",
+          "attrs": { "width": "84", "style": "padding-right:14px;", "valign": "top" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "alt": "Profile photo" } }]
+        },
+        {
+          "type": "column",
+          "attrs": { "valign": "top" },
+          "children": [
+            { "type": "image", "attrs": { "fieldKey": "logo", "width": 140, "height": 36, "alt": "Company Logo", "style": "display:block;margin-bottom:6px;" } },
+            { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "nmlsNumber", "style": "font-size:11px;color:#9ca3af;font-family:{styles.fontFamily};display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "jobTitle", "separator": " · ", "nextFieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+            { "type": "divider" },
+            { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "applyUrl", "href": "{applyUrl}", "prefix": "Apply: ", "tag": "strong", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;" } }
+          ]
+        }
+      ]
+    }]
+  },
+  "styles": {
+    "primaryColor": "#1e40af",
+    "secondaryColor": "#64748b",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bfdbfe",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

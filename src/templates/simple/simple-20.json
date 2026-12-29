@@ -1,0 +1,64 @@
+{
+  "id": "simple-20",
+  "name": "Remote Worker",
+  "category": "individual",
+  "level": "simple",
+  "audience": ["individual", "remote"],
+  "tags": ["remote", "timezone", "distributed"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Kai Nakamura", "maxLength": 60},
+    {"key": "jobTitle", "label": "Role", "type": "text", "placeholder": "Senior Developer", "maxLength": 80},
+    {"key": "company", "label": "Company", "type": "text", "placeholder": "Distributed Labs", "maxLength": 80},
+    {"key": "timezone", "label": "Timezone", "type": "text", "placeholder": "GMT+9 (Tokyo)", "maxLength": 40},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "kai@distributedlabs.io"},
+    {"key": "linkedinUrl", "label": "LinkedIn", "type": "url", "placeholder": "https://linkedin.com/in/knakamura"}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "460"},
+    "children": [
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:2px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:2px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "jobTitle", "separator": " @ ", "nextFieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "timezone", "prefix": "🌍 ", "style": "font-size:11px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [{"type": "divider"}]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "children": [
+          {"type": "text", "attrs": {"fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "linkedinUrl", "prefix": " · ", "href": "{linkedinUrl}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0891b2",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#cffafe",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]}
+}

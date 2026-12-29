@@ -1,0 +1,69 @@
+{
+  "id": "professional-34",
+  "name": "Customer Success Manager",
+  "category": "saas",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["customer-success", "saas", "account", "retention", "tech"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Mia Torres" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Customer Success Manager" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Clearpath SaaS" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "mia@clearpathsaas.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://clearpathsaas.com" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Help Center / Calendly", "type": "url", "placeholder": "https://calendly.com/mia" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "80", "valign": "top", "style": "padding-right:14px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 68, "height": 68, "alt": "Profile Photo", "style": "border-radius:50%;border:3px solid {styles.primaryColor};" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};font-weight:600;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#777777;margin:0 0 8px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:6px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Schedule a Call", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 8, "paddingH": 16, "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#00b386",
+    "secondaryColor": "#003d2e",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#c8f0e6",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

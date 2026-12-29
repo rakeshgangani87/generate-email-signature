@@ -1,0 +1,99 @@
+{
+  "id": "simple-35",
+  "name": "Education Teacher",
+  "category": "education",
+  "level": "simple",
+  "audience": ["education", "individual"],
+  "tags": ["teacher", "classroom", "school"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Ms. Patricia Lee", "maxLength": 60 },
+    { "key": "subjectGrade", "label": "Subject & Grade", "type": "text", "placeholder": "7th Grade Science", "default": "7th Grade Science", "maxLength": 80 },
+    { "key": "company", "label": "School Name", "type": "text", "required": true, "placeholder": "Lincoln Middle School", "maxLength": 100 },
+    { "key": "roomNumber", "label": "Room Number", "type": "text", "placeholder": "204", "default": "204", "maxLength": 20 },
+    { "key": "schoolPhone", "label": "Office / Ext.", "type": "phone", "placeholder": "+1 555 000 0000 x204" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "plee@lincolnms.edu" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "440" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "subjectGrade", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:4px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "roomNumber", "prefix": "Room ", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "schoolPhone", "prefix": " · Ext. ", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:6px 0;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" }
+          }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#16a34a",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dcfce7",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

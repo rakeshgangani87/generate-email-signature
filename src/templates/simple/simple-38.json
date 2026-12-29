@@ -1,0 +1,57 @@
+{
+  "id": "simple-38",
+  "name": "Big Initial Monogram",
+  "category": "creative",
+  "level": "simple",
+  "audience": ["individual", "freelancer"],
+  "tags": ["monogram", "initial", "bold"],
+  "fields": [
+    { "key": "initial", "label": "Initial / Monogram", "type": "text", "required": true, "placeholder": "A", "maxLength": 3 },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Alex Rivera", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Creative Director", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "alex@studio.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "420" },
+    "children": [{
+      "type": "row",
+      "children": [
+        {
+          "type": "column",
+          "attrs": { "style": "width:60px;vertical-align:middle;padding-right:16px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "initial", "tag": "strong", "style": "font-size:40px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;line-height:1;" }
+          }]
+        },
+        {
+          "type": "column",
+          "attrs": { "style": "vertical-align:middle;border-left:2px solid {styles.primaryColor};padding-left:16px;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-top:2px;" } },
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+            { "type": "text", "attrs": { "fieldKey": "phone", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-top:1px;" } }
+          ]
+        }
+      ]
+    }]
+  },
+  "styles": {
+    "primaryColor": "#7c3aed",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#ddd6fe",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

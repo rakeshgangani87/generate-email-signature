@@ -1,0 +1,51 @@
+{
+  "id": "simple-11",
+  "name": "Dot Separator Inline",
+  "category": "individual",
+  "level": "simple",
+  "audience": ["individual", "freelancer"],
+  "tags": ["dot-separator", "inline", "minimal"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Taylor Jones", "maxLength": 60},
+    {"key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Product Manager", "maxLength": 80},
+    {"key": "company", "label": "Company", "type": "text", "placeholder": "Innovate LLC", "maxLength": 80},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "taylor@innovate.com"},
+    {"key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000"},
+    {"key": "website", "label": "Website", "type": "url", "placeholder": "https://innovate.com"}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "500"},
+    "children": [
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:6px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;"}},
+          {"type": "text", "attrs": {"fieldKey": "jobTitle", "prefix": " · ", "style": "font-size:16px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "company", "prefix": " · ", "style": "font-size:16px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "children": [
+          {"type": "text", "attrs": {"fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "phone", "prefix": " · ", "href": "tel:{phone}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "website", "prefix": " · ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#374151",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Verdana, Geneva, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e5e7eb",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]}
+}

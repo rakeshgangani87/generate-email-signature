@@ -1,0 +1,70 @@
+{
+  "id": "professional-48",
+  "name": "Museum / Gallery Curator",
+  "category": "arts",
+  "level": "professional",
+  "audience": ["individual", "nonprofit", "education"],
+  "tags": ["museum", "gallery", "curator", "arts", "culture"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Dr. Elena Vasquez" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Curator, Contemporary Art" },
+    { "key": "company", "label": "Institution", "type": "text", "placeholder": "Metropolitan Arts Museum" },
+    { "key": "department", "label": "Department / Gallery", "type": "text", "placeholder": "Modern & Contemporary Art" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "evasquez@metartsmuseum.org" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Institution Website", "type": "url", "placeholder": "https://metartsmuseum.org" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"] },
+    { "key": "ctaUrl", "label": "Current Exhibition URL", "type": "url", "placeholder": "https://metartsmuseum.org/exhibitions" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "85", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 75, "alt": "Photo", "style": "border-radius:2px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:#1a1a1a;margin:0 0 2px 0;letter-spacing:0.3px;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};font-style:italic;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;text-transform:uppercase;letter-spacing:1px;margin:0 0 6px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:#333333;margin:4px 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0;" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Current Exhibition", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#6d4c41",
+    "secondaryColor": "#4e342e",
+    "fontFamily": "Georgia, serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#c8b89a",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

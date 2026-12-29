@@ -1,0 +1,65 @@
+{
+  "id": "standard-05",
+  "name": "Photo Right Reversed",
+  "category": "individual",
+  "level": "standard",
+  "audience": ["individual", "freelancer", "small-business"],
+  "tags": ["photo-right", "reversed", "social", "clean"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jane Smith", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Marketing Manager", "maxLength": 80 },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Acme Inc.", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "jane@acme.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://acme.com" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "500" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "separator": " · ", "nextFieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-top:2px;padding-bottom:8px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;padding-top:6px;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "prefix": " · ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } },
+              { "type": "social" }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile" } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#2563eb",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e5e7eb",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

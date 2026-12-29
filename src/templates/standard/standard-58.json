@@ -1,0 +1,95 @@
+{
+  "id": "standard-58",
+  "name": "Logistics & Operations",
+  "category": "operations",
+  "level": "standard",
+  "audience": ["corporate", "individual"],
+  "tags": ["logistics", "operations", "supply-chain", "bold", "orange"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Marcus Johnson" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Operations Manager" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Freight Solutions LLC" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "marcus@freightsol.com" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "address", "label": "Location", "type": "text", "placeholder": "Atlanta, GA" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://freightsol.com" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-bottom:6px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:#1a1a1a;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};font-weight:600;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:0.08em;margin:0;" } }
+            ]
+          }
+        ]
+      },
+      { "type": "row", "children": [ { "type": "column", "children": [ { "type": "divider" } ] } ] },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-top:6px;" },
+            "children": [
+              {
+                "type": "table",
+                "attrs": { "width": "100%" },
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+                          { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "prefix": "M: " } },
+                          { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0;", "prefix": "O: " } }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "attrs": { "style": "text-align:right;" },
+                        "children": [
+                          { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+                          { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+                          { "type": "social", "attrs": { "iconSize": 16, "iconSpacing": 4, "paddingTop": 5 } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#ea580c",
+    "secondaryColor": "#c2410c",
+    "fontFamily": "Trebuchet MS, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fed7aa",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 8,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle"] }
+}

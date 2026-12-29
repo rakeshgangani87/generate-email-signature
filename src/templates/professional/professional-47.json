@@ -1,0 +1,70 @@
+{
+  "id": "professional-47",
+  "name": "Sports Coach / Athletic Director",
+  "category": "sports",
+  "level": "professional",
+  "audience": ["individual", "education", "nonprofit"],
+  "tags": ["sports", "coach", "athletic", "school", "university"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Coach Mike Rivera" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Head Coach / Athletic Director" },
+    { "key": "sport", "label": "Sport / Program", "type": "text", "placeholder": "Men's Basketball" },
+    { "key": "company", "label": "School / Organization", "type": "text", "placeholder": "Lakeside University" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "mrivera@lakeside.edu" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://lakesideathletics.edu" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"] },
+    { "key": "ctaUrl", "label": "Recruiting Page URL", "type": "url", "placeholder": "https://lakeside.edu/recruiting" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "80", "valign": "top", "style": "padding-right:14px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Photo", "style": "border-radius:4px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "border-left:3px solid {styles.primaryColor};padding-left:14px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#444444;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "sport", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;font-weight:bold;color:{styles.secondaryColor};text-transform:uppercase;letter-spacing:0.5px;margin:0 0 6px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0 0 4px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0;" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Recruiting Info", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#c0392b",
+    "secondaryColor": "#7f1d1d",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

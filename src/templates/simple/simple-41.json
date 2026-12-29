@@ -1,0 +1,114 @@
+{
+  "id": "simple-41",
+  "name": "Medical Specialist",
+  "category": "healthcare",
+  "level": "simple",
+  "audience": ["individual", "healthcare"],
+  "tags": ["doctor", "medical", "physician"],
+  "fields": [
+    { "key": "prefix", "label": "Prefix", "type": "text", "placeholder": "Dr.", "default": "Dr.", "maxLength": 10 },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Priya Sharma", "maxLength": 60 },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "MD, FACC", "default": "MD", "maxLength": 40 },
+    { "key": "specialty", "label": "Specialty", "type": "text", "placeholder": "Cardiologist", "maxLength": 80 },
+    { "key": "company", "label": "Practice / Hospital", "type": "text", "placeholder": "Heart Health Institute", "maxLength": 100 },
+    { "key": "npi", "label": "NPI Number", "type": "text", "placeholder": "NPI: 1234567890", "maxLength": 20 },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "fax", "label": "Fax", "type": "phone", "placeholder": "+1 555 000 0001" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "psharma@hearthealthinstitute.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "480" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:2px;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "prefix", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" } },
+            { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "prefix": " ", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" } },
+            { "type": "text", "attrs": { "fieldKey": "credentials", "prefix": ", ", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "specialty", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:5px 0;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" } },
+            { "type": "text", "attrs": { "fieldKey": "fax", "prefix": " · Fax: ", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:4px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "npi", "style": "font-size:10px;color:#9ca3af;font-family:{styles.fontFamily};" }
+          }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0f4c75",
+    "secondaryColor": "#64748b",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bfdbfe",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

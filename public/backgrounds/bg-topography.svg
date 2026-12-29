@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120">
+  <rect width="600" height="120" fill="#fafaf9"/>
+  <path d="M0 60 Q75 30 150 60 T300 60 T450 60 T600 60" fill="none" stroke="#d6d3d1" stroke-width="1" opacity="0.8"/>
+  <path d="M0 50 Q90 20 180 50 T360 50 T540 50 T600 50" fill="none" stroke="#d6d3d1" stroke-width="0.8" opacity="0.5"/>
+  <path d="M0 70 Q60 40 120 70 T240 70 T360 70 T480 70 T600 70" fill="none" stroke="#d6d3d1" stroke-width="0.8" opacity="0.5"/>
+  <path d="M0 40 Q100 10 200 40 T400 40 T600 40" fill="none" stroke="#e7e5e4" stroke-width="0.6" opacity="0.4"/>
+  <path d="M0 80 Q80 55 160 80 T320 80 T480 80 T600 80" fill="none" stroke="#e7e5e4" stroke-width="0.6" opacity="0.4"/>
+</svg>

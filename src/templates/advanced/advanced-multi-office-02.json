@@ -1,0 +1,85 @@
+{
+  "id": "advanced-multi-office-02",
+  "name": "Multi-Office Legal",
+  "category": "legal",
+  "level": "advanced",
+  "audience": ["legal", "corporate", "healthcare"],
+  "tags": ["multi-office", "formal", "disclaimer", "logo", "legal"],
+  "fields": [
+    { "key": "logo", "label": "Firm Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Dr. Patricia Walsh", "maxLength": 60 },
+    { "key": "credentials", "label": "Credentials / Degree", "type": "text", "placeholder": "JD, MBA", "maxLength": 40 },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Partner", "maxLength": 80 },
+    { "key": "company", "label": "Firm Name", "type": "text", "placeholder": "Walsh & Associates LLP", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "patricia@walsh.law" },
+    { "key": "phone", "label": "Direct", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "fax", "label": "Fax", "type": "phone", "placeholder": "+1 555 000 0001" },
+    { "key": "office1Address", "label": "Office 1 Address", "type": "text", "placeholder": "100 Main St, New York, NY 10001" },
+    { "key": "office2Address", "label": "Office 2 Address", "type": "text", "placeholder": "200 State St, Chicago, IL 60601" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "disclaimer", "label": "Legal Disclaimer", "type": "textarea", "placeholder": "Attorney-client privilege notice..." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "580" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "background-color:{styles.primaryColor};padding:10px 16px;" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "logo", "width": 140, "height": 36, "alt": "Firm Logo" } }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "280", "style": "padding:12px 16px 12px 0;border-right:1px solid {styles.dividerColor};", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "separator": ", ", "nextFieldKey": "credentials", "tag": "strong", "style": "font-size:16px;color:#111827;font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:8px;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": "D: ", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "fax", "prefix": "F: ", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "social" }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding:12px 0 12px 16px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "strong", "style": "font-size:12px;color:#111827;font-family:{styles.fontFamily};font-weight:bold;display:block;padding-bottom:6px;" } },
+              { "type": "text", "attrs": { "fieldKey": "office1Address", "style": "font-size:11px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:4px;" } },
+              { "type": "text", "attrs": { "fieldKey": "office2Address", "style": "font-size:11px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "border-top:1px solid {styles.dividerColor};" },
+          "children": [{ "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "marginTop": 8, "fontSize": 9 } }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e3a5f",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Times New Roman, Georgia, serif",
+    "fontSize": 12,
+    "lineHeight": 1.5,
+    "dividerColor": "#cbd5e1",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "fontFamily", "fontSize", "spacing"]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "professional-08",
+  "name": "Financial Advisor",
+  "category": "finance",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["finance", "advisor", "wealth", "formal", "cta", "photo"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "David Park" },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "CFP®, ChFC®" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Financial Advisor" },
+    { "key": "company", "label": "Firm", "type": "text", "placeholder": "Park Wealth Management" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "david@parkwealth.com" },
+    { "key": "phone", "label": "Direct", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://parkwealth.com" },
+    { "key": "ctaUrl", "label": "Schedule a Call", "type": "url", "placeholder": "https://calendly.com/davidpark" },
+    { "key": "disclaimer", "label": "Regulatory Disclaimer", "type": "textarea", "default": "Securities offered through XYZ Financial. Member FINRA/SIPC. Investment advisory services offered through Park Wealth Management, a registered investment adviser." },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "85", "style": "padding-right:14px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 85, "height": 85, "alt": "Profile Photo", "style": "border-radius:4px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:Georgia,serif;font-size:15px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.secondaryColor};font-weight:700;letter-spacing:0.04em;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:600;color:#333333;margin:0 0 6px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "prefix": "D: " } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "prefix": "O: " } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 16, "iconSpacing": 5, "paddingTop": 7 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Schedule a Consultation", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 8, "paddingH": 16, "marginTop": 10 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#aaaaaa", "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1a3a5c",
+    "secondaryColor": "#c89b2a",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

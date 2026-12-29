@@ -1,0 +1,93 @@
+{
+  "id": "advanced-09",
+  "name": "Nonprofit Fundraising Banner",
+  "category": "nonprofit",
+  "level": "advanced",
+  "audience": ["nonprofit", "individual"],
+  "tags": ["nonprofit", "fundraising", "donate", "charity", "banner"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Maria Santos" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Development Director" },
+    { "key": "company", "label": "Organization", "type": "text", "placeholder": "Hope Rising Foundation" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "msantos@hoperising.org" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://hoperising.org" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"] },
+    { "key": "ctaUrl", "label": "Donate Now URL", "type": "url", "placeholder": "https://hoperising.org/donate" },
+    { "key": "bannerImage", "label": "Campaign Banner", "type": "image", "accept": ["image/*"] },
+    { "key": "bannerUrl", "label": "Campaign Link", "type": "url", "placeholder": "https://hoperising.org/campaign" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "disclaimer", "label": "Charity Disclaimer", "type": "textarea", "default": "Hope Rising Foundation is a 501(c)(3) registered nonprofit organization. Donations are tax-deductible to the extent permitted by law. EIN: 00-0000000." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "90", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo", "style": "border-radius:50%;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:#1a1a1a;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:#333333;margin:0 0 6px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0;" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Donate Now", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 8, "paddingH": 18, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 100, "linkFieldKey": "bannerUrl", "marginTop": 12 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#aaaaaa", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#e65100",
+    "secondaryColor": "#bf360c",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#ffccbc",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

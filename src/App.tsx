@@ -1,0 +1,815 @@
+import { useState, useMemo, useCallback, useRef } from 'react'
+import { useTemplates } from './hooks/useTemplates'
+import { useStore } from './store/useStore'
+import { renderSignature } from './renderer/renderSignature'
+import { TemplateCard } from './components/TemplateCard'
+import type { Styles } from './lib/schema'
+
+// ─── Constants ─────────────────────────────────────────────────────────────
+
+type Level = 'all' | 'simple' | 'standard' | 'professional' | 'advanced'
+
+const LEVEL_FILTERS: { value: Level; label: string; inactive: string; active: string }[] = [
+  { value: 'all',          label: 'All',          inactive: 'bg-gray-100 text-gray-600 hover:bg-gray-200',         active: 'bg-gray-900 text-white' },
+  { value: 'simple',       label: 'Simple',       inactive: 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100', active: 'bg-emerald-600 text-white' },
+  { value: 'standard',     label: 'Standard',     inactive: 'bg-blue-50 text-blue-700 hover:bg-blue-100',          active: 'bg-blue-600 text-white' },
+  { value: 'professional', label: 'Pro',          inactive: 'bg-violet-50 text-violet-700 hover:bg-violet-100',    active: 'bg-violet-600 text-white' },
+  { value: 'advanced',     label: 'Advanced',     inactive: 'bg-amber-50 text-amber-700 hover:bg-amber-100',       active: 'bg-amber-600 text-white' },
+]
+
+const FONTS = [
+  { label: 'Arial',           value: 'Arial, Helvetica, sans-serif' },
+  { label: 'Calibri',         value: 'Calibri, Arial, sans-serif' },
+  { label: 'Century Gothic',  value: "'Century Gothic', sans-serif" },
+  { label: 'Courier New',     value: "'Courier New', Courier, monospace" },
+  { label: 'Garamond',        value: 'Garamond, serif' },
+  { label: 'Georgia',         value: "Georgia, 'Times New Roman', serif" },
+  { label: 'Helvetica',       value: 'Helvetica, Arial, sans-serif' },
+  { label: 'Palatino',        value: "Palatino, 'Palatino Linotype', serif" },
+  { label: 'Tahoma',          value: 'Tahoma, Geneva, sans-serif' },
+  { label: 'Times New Roman', value: "'Times New Roman', Times, serif" },
+  { label: 'Trebuchet MS',    value: "'Trebuchet MS', Arial, sans-serif" },
+  { label: 'Verdana',         value: 'Verdana, Geneva, sans-serif' },
+]
+
+const FIELD_ICONS: Record<string, string> = {
+  text: 'T', email: '@', phone: '↗', url: '⬡',
+  image: '⬚', textarea: '¶', social: '#', select: '▾',
+}
+
+const BG_PRESETS = [
+  { label: 'Diagonal Lines',   url: '/backgrounds/bg-diagonal-lines.svg' },
+  { label: 'Dots',             url: '/backgrounds/bg-dots.svg' },
+  { label: 'Grid',             url: '/backgrounds/bg-grid.svg' },
+  { label: 'Blue Gradient',    url: '/backgrounds/bg-gradient-blue.svg' },
+  { label: 'Indigo Gradient',  url: '/backgrounds/bg-gradient-indigo.svg' },
+  { label: 'Green Gradient',   url: '/backgrounds/bg-gradient-green.svg' },
+  { label: 'Slate Gradient',   url: '/backgrounds/bg-gradient-slate.svg' },
+  { label: 'Waves',            url: '/backgrounds/bg-waves.svg' },
+  { label: 'Dark Mesh',        url: '/backgrounds/bg-dark-mesh.svg' },
+  { label: 'Corner Accent',    url: '/backgrounds/bg-corner-accent.svg' },
+  { label: 'Hexagons',         url: '/backgrounds/bg-hexagons.svg' },
+  { label: 'Topography',       url: '/backgrounds/bg-topography.svg' },
+]
+
+// ─── Helpers ────────────────────────────────────────────────────────────────
+
+async function copyRichText(html: string) {
+  try {
+    await navigator.clipboard.write([
+      new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }) })
+    ])
+    return true
+  } catch { return false }
+}
+
+function downloadHtml(html: string, name: string) {
+  const blob = new Blob([`<!DOCTYPE html><html><body>${html}</body></html>`], { type: 'text/html' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = `${name.toLowerCase().replace(/\s+/g, '-')}-signature.html`
+  a.click()
+  URL.revokeObjectURL(a.href)
+}
+
+// ─── App ────────────────────────────────────────────────────────────────────
+
+export default function App() {
+  const { templates, loading } = useTemplates()
+  const {
+    selectedTemplateId, fieldValues, styleOverrides, hiddenFields,
+    setSelectedTemplate, setFieldValue,
+    setStyleOverride, clearStyleOverride, resetStyleOverrides,
+    toggleFavorite, favorites, toggleHiddenField
+  } = useStore()
+
+  const [levelFilter, setLevelFilter] = useState<Level>('all')
+  const [search, setSearch]           = useState('')
+  const [copied, setCopied]           = useState<'sig' | 'html' | null>(null)
+  const [leftTab, setLeftTab]         = useState<'fields' | 'style'>('fields')
+  const [mobileTab, setMobileTab]     = useState<'left' | 'right'>('right')
+  const [previewHeight, setPreviewHeight] = useState(320)
+  const dragStartY   = useRef<number>(0)
+  const dragStartH   = useRef<number>(0)
+  const isDragging   = useRef(false)
+
+  const onDragStart = useCallback((e: React.MouseEvent) => {
+    e.preventDefault()
+    isDragging.current = true
+    dragStartY.current = e.clientY
+    dragStartH.current = previewHeight
+    document.body.style.cursor = 'ns-resize'
+    document.body.style.userSelect = 'none'
+
+    const onMove = (ev: MouseEvent) => {
+      if (!isDragging.current) return
+      const delta = dragStartY.current - ev.clientY
+      setPreviewHeight(Math.min(700, Math.max(160, dragStartH.current + delta)))
+    }
+    const onUp = () => {
+      isDragging.current = false
+      document.body.style.cursor = ''
+      document.body.style.userSelect = ''
+      document.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseup', onUp)
+    }
+    document.addEventListener('mousemove', onMove)
+    document.addEventListener('mouseup', onUp)
+  }, [previewHeight])
+
+  const selectedTemplate = useMemo(
+    () => templates.find(t => t.id === selectedTemplateId) ?? null,
+    [templates, selectedTemplateId]
+  )
+
+  const effectiveFieldValues = useMemo(() => {
+    if (!hiddenFields.length) return fieldValues
+    const out: Record<string, string> = { ...fieldValues }
+    for (const key of hiddenFields) out[key] = ''
+    return out
+  }, [fieldValues, hiddenFields])
+
+  const renderResult = useMemo(
+    () => selectedTemplate ? renderSignature(selectedTemplate, effectiveFieldValues, styleOverrides) : null,
+    [selectedTemplate, effectiveFieldValues, styleOverrides]
+  )
+
+  const filtered = useMemo(() => {
+    let list = templates
+    if (levelFilter !== 'all') list = list.filter(t => t.level === levelFilter)
+    if (search.trim()) {
+      const q = search.toLowerCase()
+      list = list.filter(t =>
+        t.name.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q) ||
+        t.tags.some(tag => tag.toLowerCase().includes(q)) ||
+        t.audience.some(a => a.toLowerCase().includes(q))
+      )
+    }
+    return list
+  }, [templates, levelFilter, search])
+
+  const handleSelect = useCallback((id: string) => {
+    setSelectedTemplate(id)
+    setMobileTab('left')
+  }, [setSelectedTemplate])
+
+  const handleCopySig = async () => {
+    if (!renderResult) return
+    const ok = await copyRichText(renderResult.html)
+    if (ok) { setCopied('sig'); setTimeout(() => setCopied(null), 2200) }
+  }
+
+  const handleCopyHtml = async () => {
+    if (!renderResult) return
+    await navigator.clipboard.writeText(renderResult.html)
+    setCopied('html')
+    setTimeout(() => setCopied(null), 2200)
+  }
+
+  const resolvedStyle = (key: keyof Styles): string | number => {
+    if (key in styleOverrides) return styleOverrides[key] as string | number
+    return selectedTemplate ? (selectedTemplate.styles as Record<string, unknown>)[key] as string | number : ''
+  }
+
+  const charCount = renderResult?.charCount ?? 0
+  const charState = charCount > 10000 ? 'over' : charCount > 8000 ? 'warn' : 'ok'
+
+  return (
+    <div className="flex h-screen bg-slate-100 overflow-hidden" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
+
+      {/* ══════════════════════════════════════════════
+          LEFT PANEL  —  30%
+      ══════════════════════════════════════════════ */}
+      <div className={`flex flex-col bg-white border-r border-gray-200 flex-shrink-0
+        w-full md:w-[30%] md:min-w-[300px] md:max-w-[400px]
+        ${mobileTab !== 'left' ? 'hidden md:flex' : 'flex'}`}>
+
+        {/* ── Gradient header ─────────────────────── */}
+        <div className="flex-shrink-0 px-5 py-4 bg-gradient-to-br from-indigo-600 to-violet-600">
+          <div className="flex items-center gap-2.5 mb-3">
+            <div className="w-8 h-8 bg-white/15 rounded-xl flex items-center justify-center backdrop-blur-sm">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                <rect x="1.5" y="3.5" width="15" height="11" rx="2" stroke="white" strokeWidth="1.5"/>
+                <path d="M1.5 6.5l7.5 5 7.5-5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <p className="text-white font-bold text-sm leading-tight">Email Signature</p>
+              <p className="text-indigo-200 text-[11px] leading-tight">Generator</p>
+            </div>
+          </div>
+
+          {/* Fields / Style tabs — only when template selected */}
+          {selectedTemplate && (
+            <div className="flex gap-1 bg-white/10 rounded-xl p-1">
+              {(['fields', 'style'] as const).map(tab => (
+                <button
+                  key={tab}
+                  onClick={() => setLeftTab(tab)}
+                  className={`flex-1 py-1.5 text-xs font-semibold rounded-lg capitalize transition-all ${
+                    leftTab === tab
+                      ? 'bg-white text-indigo-700 shadow-sm'
+                      : 'text-indigo-200 hover:text-white'
+                  }`}
+                >
+                  {tab === 'fields' ? '✦ Fields' : '◈ Style'}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* ── Template chip ───────────────────────── */}
+        {selectedTemplate && (
+          <div className="flex-shrink-0 flex items-center gap-2 px-4 py-2 bg-indigo-50 border-b border-indigo-100">
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-semibold text-indigo-900 truncate">{selectedTemplate.name}</p>
+              <p className="text-[10px] text-indigo-400 capitalize">{selectedTemplate.level} · {selectedTemplate.category}</p>
+            </div>
+            <button
+              onClick={() => setMobileTab('right')}
+              className="md:hidden text-xs text-indigo-500 hover:text-indigo-700 font-semibold"
+            >
+              Change ›
+            </button>
+          </div>
+        )}
+
+        {/* ── Scrollable content ──────────────────── */}
+        <div className="flex-1 overflow-y-auto">
+          {!selectedTemplate ? (
+            <EmptyState onBrowse={() => setMobileTab('right')} />
+          ) : leftTab === 'fields' ? (
+            <FieldsPanel
+              template={selectedTemplate}
+              fieldValues={fieldValues}
+              hiddenFields={hiddenFields}
+              onSetField={setFieldValue}
+              onToggleHidden={toggleHiddenField}
+            />
+          ) : (
+            <StylePanel
+              styleOverrides={styleOverrides}
+              onSet={setStyleOverride}
+              onClear={clearStyleOverride}
+              onReset={resetStyleOverrides}
+              resolvedStyle={resolvedStyle}
+            />
+          )}
+        </div>
+      </div>
+
+      {/* ══════════════════════════════════════════════
+          RIGHT PANEL  —  70%
+      ══════════════════════════════════════════════ */}
+      <div className={`flex flex-col flex-1 min-w-0
+        ${mobileTab !== 'right' ? 'hidden md:flex' : 'flex'}`}>
+
+        {/* ── Filter bar ──────────────────────────── */}
+        <div className="flex-shrink-0 bg-white border-b border-gray-200 shadow-sm px-5 py-3">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            {/* Search */}
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm select-none">⌕</span>
+              <input
+                type="text"
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+                placeholder="Search templates…"
+                className="pl-8 pr-3 py-2 w-48 text-sm border border-gray-200 rounded-xl bg-gray-50
+                           focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent
+                           transition placeholder-gray-300"
+              />
+            </div>
+
+            {/* Level chips */}
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {LEVEL_FILTERS.map(f => (
+                <button
+                  key={f.value}
+                  onClick={() => setLevelFilter(f.value)}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-full transition-all ${
+                    levelFilter === f.value ? f.active : f.inactive
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Count */}
+            <span className="ml-auto text-xs text-gray-400 flex-shrink-0">
+              {loading ? 'Loading…' : `${filtered.length} template${filtered.length !== 1 ? 's' : ''}`}
+            </span>
+          </div>
+
+          {/* Mobile back button */}
+          {selectedTemplate && (
+            <button
+              onClick={() => setMobileTab('left')}
+              className="md:hidden mt-2 text-xs text-indigo-600 font-semibold"
+            >
+              ← Back to editing
+            </button>
+          )}
+        </div>
+
+        {/* ── Template grid ───────────────────────── */}
+        <div className="flex-1 overflow-y-auto px-5 py-5">
+          {loading ? (
+            <LoadingSkeleton />
+          ) : filtered.length === 0 ? (
+            <EmptySearch query={search} onClear={() => { setSearch(''); setLevelFilter('all') }} />
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {filtered.map(t => (
+                <TemplateCard
+                  key={t.id}
+                  template={t}
+                  isSelected={selectedTemplateId === t.id}
+                  isFavorite={favorites.includes(t.id)}
+                  onSelect={handleSelect}
+                  onFavorite={toggleFavorite}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* ── Live preview — pinned bottom ────────── */}
+        <div className="flex-shrink-0 flex flex-col bg-white" style={{ height: previewHeight }}>
+          {/* ── Drag handle ── */}
+          <div
+            onMouseDown={onDragStart}
+            className="flex-shrink-0 h-2.5 flex items-center justify-center cursor-ns-resize group border-t-2 border-gray-100 hover:border-indigo-300 transition-colors"
+          >
+            <div className="w-8 h-1 rounded-full bg-gray-200 group-hover:bg-indigo-400 transition-colors" />
+          </div>
+          {/* Toolbar row */}
+          <div className="flex-shrink-0 flex items-center gap-3 px-5 py-2 border-y border-gray-100">
+            <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Preview</span>
+
+            {renderResult && (
+              <>
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
+                  charState === 'over' ? 'bg-red-100 text-red-600' :
+                  charState === 'warn' ? 'bg-amber-100 text-amber-700' :
+                                        'bg-gray-100 text-gray-400'
+                }`}>
+                  {charCount.toLocaleString()} ch{charState === 'warn' ? ' ⚠' : charState === 'over' ? ' ✕' : ''}
+                </span>
+
+                <div className="ml-auto flex items-center gap-2">
+                  <button
+                    onClick={handleCopySig}
+                    className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                      copied === 'sig'
+                        ? 'bg-emerald-500 text-white'
+                        : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                    }`}
+                  >
+                    {copied === 'sig' ? '✓ Copied!' : 'Copy Signature'}
+                  </button>
+                  <button
+                    onClick={handleCopyHtml}
+                    title="Copy raw HTML"
+                    className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition-all ${
+                      copied === 'html'
+                        ? 'border-emerald-400 text-emerald-600 bg-emerald-50'
+                        : 'border-gray-200 text-gray-500 hover:bg-gray-50'
+                    }`}
+                  >
+                    {copied === 'html' ? '✓' : '</>'}
+                  </button>
+                  <button
+                    onClick={() => renderResult && selectedTemplate && downloadHtml(renderResult.html, selectedTemplate.name)}
+                    title="Download .html"
+                    className="px-3 py-1.5 text-xs font-bold rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 transition-all"
+                  >
+                    ↓
+                  </button>
+                </div>
+              </>
+            )}
+
+            {!renderResult && (
+              <span className="ml-2 text-xs text-gray-300">Select a template to see the preview</span>
+            )}
+          </div>
+
+          {/* Email compose mock */}
+          <div className="flex-1 overflow-auto bg-[#f3f4f6]">
+            {renderResult ? (
+              <div className="min-w-[640px] h-full flex flex-col">
+                {/* Compose chrome */}
+                <div className="flex-shrink-0 bg-white border-b border-gray-200 px-4 py-1.5 space-y-1">
+                  <div className="flex items-center gap-2 text-xs text-gray-400 border-b border-gray-100 pb-1">
+                    <span className="font-medium text-gray-500 w-10">To</span>
+                    <span className="text-gray-300">recipient@example.com</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                    <span className="font-medium text-gray-500 w-10">Subject</span>
+                    <span className="text-gray-300">Re: Follow-up from our meeting</span>
+                  </div>
+                </div>
+                {/* Body area */}
+                <div className="flex-1 bg-white px-4 pt-3 pb-0 overflow-auto">
+                  <p className="text-xs text-gray-300 mb-4" style={{ fontFamily: 'Arial, sans-serif' }}>
+                    Hi there,<br/><br/>
+                    Thanks for your time today. Looking forward to working together.
+                  </p>
+                  {/* Signature separator */}
+                  <div className="border-t border-gray-200 pt-3">
+                    <div
+                      style={{ width: 600, maxWidth: '100%' }}
+                      dangerouslySetInnerHTML={{ __html: renderResult.html }}
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="h-full flex items-center justify-center">
+                <span className="text-sm text-gray-300">Your signature will appear here</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Sub-components ─────────────────────────────────────────────────────────
+
+function EmptyState({ onBrowse }: { onBrowse: () => void }) {
+  return (
+    <div className="flex flex-col items-center justify-center h-full px-6 text-center gap-4">
+      <div className="w-16 h-16 rounded-2xl bg-indigo-50 flex items-center justify-center">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <rect x="2" y="5" width="24" height="18" rx="3" stroke="#6366f1" strokeWidth="1.8"/>
+          <path d="M2 9l12 7 12-7" stroke="#6366f1" strokeWidth="1.8" strokeLinecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <p className="text-sm font-bold text-gray-700">Pick a template</p>
+        <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+          Choose from {'{'}100+{'}'} designs on the right, then fill in your details here.
+        </p>
+      </div>
+      <button
+        onClick={onBrowse}
+        className="md:hidden px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl"
+      >
+        Browse Templates →
+      </button>
+    </div>
+  )
+}
+
+function EyeIcon({ visible }: { visible: boolean }) {
+  return visible ? (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  ) : (
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+      <line x1="1" y1="1" x2="23" y2="23"/>
+    </svg>
+  )
+}
+
+function FieldsPanel({
+  template,
+  fieldValues,
+  hiddenFields,
+  onSetField,
+  onToggleHidden
+}: {
+  template: { fields: { key: string; label: string; type: string; required?: boolean; placeholder?: string; default?: string; maxLength?: number }[] }
+  fieldValues: Record<string, string>
+  hiddenFields: string[]
+  onSetField: (key: string, val: string) => void
+  onToggleHidden: (key: string) => void
+}) {
+  const editableFields = template.fields.filter(f => !['color', 'toggle'].includes(f.type))
+
+  return (
+    <div className="px-4 py-4 space-y-4">
+      {editableFields.map(field => {
+        const isHidden = hiddenFields.includes(field.key)
+        return (
+          <div key={field.key}>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="flex items-center gap-1.5 text-[11px] font-bold text-gray-500 uppercase tracking-widest">
+                <span className="text-gray-300 font-mono text-xs">{FIELD_ICONS[field.type] ?? '·'}</span>
+                {field.label}
+                {field.required && <span className="text-rose-400 font-semibold normal-case tracking-normal text-[10px]">required</span>}
+              </label>
+              <button
+                type="button"
+                onClick={() => onToggleHidden(field.key)}
+                title={isHidden ? 'Show in signature' : 'Hide from signature'}
+                className={`flex-shrink-0 p-1 rounded-md transition-colors ${
+                  isHidden
+                    ? 'text-gray-300 hover:text-gray-500 hover:bg-gray-100'
+                    : 'text-indigo-400 hover:text-indigo-600 hover:bg-indigo-50'
+                }`}
+              >
+                <EyeIcon visible={!isHidden} />
+              </button>
+            </div>
+
+            <div className={isHidden ? 'opacity-40 pointer-events-none select-none' : ''}>
+              {field.type === 'textarea' ? (
+                <textarea
+                  value={fieldValues[field.key] ?? field.default ?? ''}
+                  onChange={e => onSetField(field.key, e.target.value)}
+                  placeholder={field.placeholder}
+                  rows={3}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-gray-50
+                             focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent
+                             transition resize-none placeholder-gray-300"
+                />
+              ) : field.type === 'image' ? (
+                <div className="rounded-xl border-2 border-dashed border-gray-200 bg-gray-50 px-3 py-2.5
+                                hover:border-indigo-300 transition-colors group">
+                  <input
+                    type="url"
+                    value={fieldValues[field.key] ?? ''}
+                    onChange={e => onSetField(field.key, e.target.value)}
+                    placeholder="Paste image URL…"
+                    className="w-full bg-transparent text-sm text-gray-700 placeholder-gray-300 focus:outline-none"
+                  />
+                  {fieldValues[field.key] && (
+                    <img
+                      src={fieldValues[field.key]}
+                      alt="preview"
+                      className="mt-2 h-10 w-10 object-cover rounded-lg border border-gray-200"
+                      onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
+                    />
+                  )}
+                </div>
+              ) : (
+                <input
+                  type={
+                    field.type === 'email' ? 'email' :
+                    field.type === 'url'   ? 'url'   :
+                    field.type === 'phone' ? 'tel'   : 'text'
+                  }
+                  value={fieldValues[field.key] ?? field.default ?? ''}
+                  onChange={e => onSetField(field.key, e.target.value)}
+                  placeholder={field.placeholder}
+                  maxLength={field.maxLength}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-gray-50
+                             focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent
+                             transition placeholder-gray-300"
+                />
+              )}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function StylePanel({
+  styleOverrides,
+  onSet,
+  onClear,
+  onReset,
+  resolvedStyle
+}: {
+  styleOverrides: Partial<Record<string, unknown>>
+  onSet: (key: keyof import('./lib/schema').Styles, value: string | number) => void
+  onClear: (key: keyof import('./lib/schema').Styles) => void
+  onReset: () => void
+  resolvedStyle: (key: keyof import('./lib/schema').Styles) => string | number
+}) {
+  const fontSize = Number(resolvedStyle('fontSize'))
+  const isOverridden = (key: string) => key in styleOverrides
+
+  return (
+    <div className="px-4 py-4 space-y-6">
+
+      {/* ── Typography ───────────────────────── */}
+      <section>
+        <SectionLabel>Typography</SectionLabel>
+        <div className="space-y-3.5">
+          <div>
+            <FieldLabel>Font Family</FieldLabel>
+            <select
+              value={String(resolvedStyle('fontFamily'))}
+              onChange={e => onSet('fontFamily', e.target.value)}
+              className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-gray-50
+                         focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 transition"
+            >
+              {FONTS.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <div className="flex justify-between mb-1.5">
+              <FieldLabel>Font Size</FieldLabel>
+              <span className="text-xs font-mono text-indigo-500 font-semibold">{fontSize}px</span>
+            </div>
+            <input
+              type="range" min="10" max="20" step="1"
+              value={fontSize}
+              onChange={e => onSet('fontSize', Number(e.target.value))}
+              className="w-full accent-indigo-600 h-1.5"
+            />
+            <div className="flex justify-between text-[10px] text-gray-300 mt-0.5">
+              <span>10</span><span>20</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Colors ───────────────────────────── */}
+      <section>
+        <SectionLabel>Colors</SectionLabel>
+        <div className="space-y-2.5">
+          <ColorRow label="Primary"   colorKey="primaryColor"   resolvedStyle={resolvedStyle} isOverridden={isOverridden} onSet={onSet} onClear={onClear} />
+          <ColorRow label="Secondary" colorKey="secondaryColor" resolvedStyle={resolvedStyle} isOverridden={isOverridden} onSet={onSet} onClear={onClear} />
+          <ColorRow label="Divider"   colorKey="dividerColor"   resolvedStyle={resolvedStyle} isOverridden={isOverridden} onSet={onSet} onClear={onClear} />
+        </div>
+      </section>
+
+      {/* ── Divider style ────────────────────── */}
+      <section>
+        <SectionLabel>Divider</SectionLabel>
+        <div className="flex gap-2">
+          {(['solid', 'dashed', 'dotted'] as const).map(s => (
+            <button
+              key={s}
+              onClick={() => onSet('dividerStyle', s)}
+              className={`flex-1 py-2 text-xs font-semibold rounded-xl border capitalize transition-all ${
+                resolvedStyle('dividerStyle') === s
+                  ? 'border-indigo-500 bg-indigo-50 text-indigo-700'
+                  : 'border-gray-200 text-gray-500 hover:bg-gray-50'
+              }`}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Background ───────────────────────── */}
+      <section>
+        <SectionLabel>Background</SectionLabel>
+        <div className="space-y-2.5">
+          <ColorRow
+            label="Background Color"
+            colorKey="backgroundColor"
+            resolvedStyle={resolvedStyle}
+            isOverridden={isOverridden}
+            onSet={onSet}
+            onClear={onClear}
+            allowClear
+          />
+
+          {/* Preset background images */}
+          <div>
+            <FieldLabel>Background Presets</FieldLabel>
+            <div className="grid grid-cols-3 gap-1.5">
+              {BG_PRESETS.map(p => {
+                const active = String(resolvedStyle('backgroundImageUrl')) === p.url
+                return (
+                  <button
+                    key={p.url}
+                    type="button"
+                    title={p.label}
+                    onClick={() => active ? onSet('backgroundImageUrl', '') : onSet('backgroundImageUrl', p.url)}
+                    className={`relative h-10 rounded-lg overflow-hidden border-2 transition-all ${
+                      active ? 'border-indigo-500 ring-1 ring-indigo-300' : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                    style={{ backgroundImage: `url(${p.url})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
+                  >
+                    {active && (
+                      <span className="absolute inset-0 flex items-center justify-center bg-indigo-500/20 text-indigo-700 text-[10px] font-bold">✓</span>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div>
+            <FieldLabel>Custom Background Image URL</FieldLabel>
+            <input
+              type="url"
+              value={String(resolvedStyle('backgroundImageUrl') || '')}
+              onChange={e => onSet('backgroundImageUrl', e.target.value)}
+              placeholder="https://example.com/bg.jpg"
+              className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm bg-gray-50
+                         focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 transition
+                         placeholder-gray-300"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── Reset ────────────────────────────── */}
+      <button
+        onClick={onReset}
+        className="w-full py-2 text-xs font-semibold text-gray-400 hover:text-gray-600
+                   border border-dashed border-gray-200 rounded-xl hover:bg-gray-50 hover:border-gray-300 transition"
+      >
+        Reset to Template Defaults
+      </button>
+    </div>
+  )
+}
+
+// ─── Tiny helpers ────────────────────────────────────────────────────────────
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-2.5">{children}</p>
+  )
+}
+
+function FieldLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-xs font-semibold text-gray-600 mb-1.5">{children}</p>
+  )
+}
+
+function ColorRow({
+  label, colorKey, resolvedStyle, isOverridden, onSet, onClear, allowClear
+}: {
+  label: string
+  colorKey: keyof import('./lib/schema').Styles
+  resolvedStyle: (key: keyof import('./lib/schema').Styles) => string | number
+  isOverridden: (key: string) => boolean
+  onSet: (key: keyof import('./lib/schema').Styles, value: string) => void
+  onClear: (key: keyof import('./lib/schema').Styles) => void
+  allowClear?: boolean
+}) {
+  const value = String(resolvedStyle(colorKey) || '')
+  const hasValue = value && value !== ''
+
+  return (
+    <div className="flex items-center justify-between gap-2">
+      <span className="text-xs font-medium text-gray-600">{label}</span>
+      <div className="flex items-center gap-2">
+        {hasValue && (
+          <code className="text-[10px] font-mono text-gray-400">{value}</code>
+        )}
+        <div className="relative">
+          <input
+            type="color"
+            value={hasValue ? value : '#ffffff'}
+            onChange={e => onSet(colorKey, e.target.value)}
+            className="w-8 h-8 rounded-lg border border-gray-200 cursor-pointer p-0.5 bg-gray-50"
+          />
+        </div>
+        {(allowClear || isOverridden(colorKey)) && hasValue && (
+          <button
+            onClick={() => onClear(colorKey)}
+            className="text-gray-300 hover:text-gray-500 text-sm leading-none"
+            title="Reset to default"
+          >
+            ✕
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function LoadingSkeleton() {
+  return (
+    <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <div key={i} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 animate-pulse">
+          <div className="h-36 bg-gradient-to-br from-gray-100 to-gray-50" />
+          <div className="p-3 space-y-2">
+            <div className="h-3 bg-gray-100 rounded-full w-3/4" />
+            <div className="h-2.5 bg-gray-100 rounded-full w-1/2" />
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function EmptySearch({ query, onClear }: { query: string; onClear: () => void }) {
+  return (
+    <div className="flex flex-col items-center justify-center h-64 gap-3 text-center">
+      <div className="text-5xl opacity-30">⬡</div>
+      <div>
+        <p className="text-sm font-bold text-gray-700">No results</p>
+        <p className="text-xs text-gray-400 mt-1">"{query}" didn't match any templates</p>
+      </div>
+      <button onClick={onClear} className="text-xs text-indigo-600 hover:underline font-semibold">
+        Clear filters
+      </button>
+    </div>
+  )
+}

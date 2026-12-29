@@ -1,0 +1,69 @@
+{
+  "id": "standard-18",
+  "name": "University Faculty",
+  "category": "education",
+  "level": "standard",
+  "audience": ["corporate", "individual"],
+  "tags": ["university", "photo", "logo", "formal", "academia"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "logo", "label": "University Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Prof. Alex Rivera, PhD", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Title / Rank", "type": "text", "placeholder": "Associate Professor", "maxLength": 80 },
+    { "key": "company", "label": "Department", "type": "text", "placeholder": "Dept. of Computer Science", "maxLength": 80 },
+    { "key": "department", "label": "University", "type": "text", "placeholder": "State University", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "a.rivera@stateuniv.edu" },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Faculty Page", "type": "url", "placeholder": "https://stateuniv.edu/faculty/arivera" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "520" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "120", "valign": "middle", "style": "padding-right:14px;border-right:1px solid {styles.dividerColor};" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "logo", "width": 100, "height": 36, "alt": "University Logo", "style": "display:block;margin-bottom:8px;" } },
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-left:14px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-top:1px;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:5px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;padding-top:6px;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": "Office: ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "prefix": "Faculty Page: ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;" } },
+              { "type": "social" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7c2d12",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fed7aa",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

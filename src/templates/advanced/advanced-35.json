@@ -1,0 +1,87 @@
+{
+  "id": "advanced-35",
+  "name": "Restaurant & Hospitality",
+  "category": "hospitality",
+  "level": "advanced",
+  "audience": ["corporate", "individual", "small-business"],
+  "tags": ["restaurant", "hospitality", "food", "reservation", "dining"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Chef Marco Bellini" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Executive Chef & Proprietor" },
+    { "key": "company", "label": "Restaurant / Group", "type": "text", "placeholder": "La Tavola Group" },
+    { "key": "locations", "label": "Locations", "type": "text", "placeholder": "New York · Miami · Los Angeles" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "marco@latavolagroup.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://latavolagroup.com" },
+    { "key": "photo", "label": "Chef / Staff Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Reservation URL", "type": "url", "placeholder": "https://resy.com/cities/ny/la-tavola" },
+    { "key": "bannerImage", "label": "Seasonal Menu / Event Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://latavolagroup.com/events" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_tiktok", "label": "TikTok", "type": "social" },
+    { "key": "disclaimer", "label": "Footer", "type": "textarea", "default": "Thank you for your interest in La Tavola Group. All reservations are subject to availability. Please inform us of any dietary requirements or allergies." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "background-color:{styles.primaryColor};padding:14px;", "valign": "top", "width": "100" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding:12px 16px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:17px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:#333333;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "locations", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;margin:0 0 8px 0;font-style:italic;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:5px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Reserve a Table", "bg": "#b71c1c", "color": "#ffffff", "paddingV": 8, "paddingH": 16, "marginTop": 10 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 90, "linkFieldKey": "bannerUrl", "marginTop": 10 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#b71c1c",
+    "secondaryColor": "#bf8f4d",
+    "fontFamily": "Georgia, serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#f5deb3",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

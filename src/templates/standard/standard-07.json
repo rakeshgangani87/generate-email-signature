@@ -1,0 +1,99 @@
+{
+  "id": "standard-07",
+  "name": "Stacked Logo Center",
+  "category": "small-business",
+  "level": "standard",
+  "audience": ["small-business", "corporate", "agency"],
+  "tags": ["centered", "logo-top", "stacked", "social"],
+  "fields": [
+    { "key": "logo", "label": "Company Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jordan Lee", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Brand Manager", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "jordan@company.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://company.com" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "450" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "text-align:center;padding-bottom:8px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "logo", "width": 120, "height": 36, "alt": "Logo", "style": "margin:0 auto;display:block;" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "text-align:center;padding-bottom:4px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:#111827;font-family:{styles.fontFamily};font-weight:bold;display:block;text-align:center;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;text-align:center;padding-top:2px;" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-bottom:8px;" },
+            "children": [{ "type": "divider" }]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "text-align:center;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "prefix": " · ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "text-align:center;" },
+            "children": [{ "type": "social", "attrs": { "paddingTop": 8 } }]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e40af",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Trebuchet MS, Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dbeafe",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "iconStyle", "spacing"]
+  }
+}

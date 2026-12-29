@@ -1,0 +1,75 @@
+{
+  "id": "professional-26",
+  "name": "University Dean",
+  "category": "education",
+  "level": "professional",
+  "audience": ["education", "individual"],
+  "tags": ["university", "dean", "academic", "education", "higher-ed"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Prof. Eleanor Voss, Ph.D." },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Dean of Arts & Sciences" },
+    { "key": "credentials", "label": "Academic Credentials", "type": "text", "placeholder": "Ph.D., M.Ed." },
+    { "key": "company", "label": "University", "type": "text", "placeholder": "Westbrook University" },
+    { "key": "department", "label": "School / College", "type": "text", "placeholder": "College of Arts & Sciences" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "e.voss@westbrook.edu" },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "University Website", "type": "url", "placeholder": "https://westbrook.edu" },
+    { "key": "address", "label": "Office Location", "type": "text", "placeholder": "Whitmore Hall 301, 100 University Ave" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Faculty Profile Link", "type": "url", "placeholder": "https://westbrook.edu/faculty/voss" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "85", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 75, "alt": "Dean Photo", "style": "border-radius:4px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "border-left:4px solid {styles.primaryColor};padding-left:14px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:Georgia, serif;font-size:14px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};font-style:italic;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:Georgia, serif;font-size:{styles.fontSize}px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 10px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:6px 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Faculty Profile", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 10 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7b2d8b",
+    "secondaryColor": "#2c1654",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

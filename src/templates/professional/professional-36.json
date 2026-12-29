@@ -1,0 +1,75 @@
+{
+  "id": "professional-36",
+  "name": "Insurance Broker",
+  "category": "insurance",
+  "level": "professional",
+  "audience": ["corporate", "individual", "small-business"],
+  "tags": ["insurance", "broker", "finance", "risk", "coverage"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Greg Sullivan" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Licensed Insurance Broker" },
+    { "key": "credentials", "label": "Licenses", "type": "text", "placeholder": "CLU, ChFC, Series 65" },
+    { "key": "company", "label": "Agency / Firm", "type": "text", "placeholder": "Sullivan Risk Partners" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "greg@sullivanrisk.com" },
+    { "key": "phone", "label": "Direct", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://sullivanrisk.com" },
+    { "key": "address", "label": "Address", "type": "text", "placeholder": "88 Commerce Dr, Suite 200, Boston, MA 02101" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Get a Quote Link", "type": "url", "placeholder": "https://sullivanrisk.com/quote" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "85", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 75, "alt": "Profile", "style": "border-radius:4px;border:2px solid {styles.primaryColor};" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:10px;color:{styles.primaryColor};font-weight:700;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:700;color:{styles.secondaryColor};margin:0 0 8px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:6px 0 2px 0;", "prefix": "D: " } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 2px 0;", "prefix": "O: " } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Get a Free Quote", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1a5276",
+    "secondaryColor": "#0b2c3d",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#aed6f1",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

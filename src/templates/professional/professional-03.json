@@ -1,0 +1,80 @@
+{
+  "id": "professional-03",
+  "name": "Senior Engineer",
+  "category": "technology",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["engineering", "tech", "developer", "dark", "photo", "github"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jordan Lee" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Senior Software Engineer" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Acme Technologies" },
+    { "key": "department", "label": "Team", "type": "text", "placeholder": "Platform Engineering" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "jordan@acmetech.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Portfolio", "type": "url", "placeholder": "https://jordanlee.dev" },
+    { "key": "ctaUrl", "label": "GitHub Profile", "type": "url", "placeholder": "https://github.com/jordanlee" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_github", "label": "GitHub", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "70", "style": "padding-right:12px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "alt": "Profile Photo", "style": "border-radius:8px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:4px;border-left:3px solid {styles.primaryColor};" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:#1a1a1a;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};font-weight:600;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;", "separator": " · ", "nextFieldKey": "department" } },
+              { "type": "divider", "attrs": { "style": "margin:6px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "tel:" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 7 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View GitHub Profile", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#2563eb",
+    "secondaryColor": "#1d4ed8",
+    "fontFamily": "Courier New, monospace",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dbeafe",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

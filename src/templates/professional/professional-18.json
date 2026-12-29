@@ -1,0 +1,77 @@
+{
+  "id": "professional-18",
+  "name": "Recruiter / Talent Acquisition",
+  "category": "hr",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["recruiter", "hr", "talent", "hiring", "headhunter"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Priya Sharma" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Technical Recruiter" },
+    { "key": "company", "label": "Company / Agency", "type": "text", "placeholder": "TalentBridge Recruiting" },
+    { "key": "department", "label": "Specialty", "type": "text", "placeholder": "Engineering & Product" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "priya@talentbridge.com" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Job Board / Website", "type": "url", "placeholder": "https://talentbridge.com/jobs" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Schedule Interview", "type": "url", "placeholder": "https://calendly.com/priya" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-right:14px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-right:14px;border-right:2px solid {styles.primaryColor};" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:{styles.secondaryColor};margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-left:14px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 5 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Schedule Interview", "bg": "#16a34a", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#16a34a",
+    "secondaryColor": "#15803d",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dcfce7",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "advanced-07",
+  "name": "Real Estate Broker with Listings CTA",
+  "category": "real-estate",
+  "level": "advanced",
+  "audience": ["real-estate", "individual", "small-business"],
+  "tags": ["real-estate", "broker", "listings", "property", "realty"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Diana Perez" },
+    { "key": "credentials", "label": "License / Designation", "type": "text", "placeholder": "Licensed Real Estate Broker | REALTOR®" },
+    { "key": "company", "label": "Brokerage", "type": "text", "placeholder": "Summit Realty Group" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "diana@summitrealty.com" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://summitrealty.com/diana" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"] },
+    { "key": "ctaUrl", "label": "Active Listings URL", "type": "url", "placeholder": "https://summitrealty.com/listings" },
+    { "key": "bannerImage", "label": "Featured Property Banner", "type": "image", "accept": ["image/*"] },
+    { "key": "bannerUrl", "label": "Banner Property Link", "type": "url", "placeholder": "https://summitrealty.com/featured" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" },
+    { "key": "disclaimer", "label": "Fair Housing Disclaimer", "type": "textarea", "default": "We are pledged to the letter and spirit of U.S. policy for the achievement of equal housing opportunity throughout the Nation. We encourage and support an affirmative advertising and marketing program in which there are no barriers to obtaining housing because of race, color, religion, sex, handicap, familial status, or national origin." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "90", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo", "style": "border-radius:50%;border:3px solid {styles.primaryColor};" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#666666;font-style:italic;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:#333333;margin:0 0 6px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#666666;margin:0;" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View My Listings", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 16, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 120, "linkFieldKey": "bannerUrl", "marginTop": 12 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 9, "color": "#aaaaaa", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#b45309",
+    "secondaryColor": "#92400e",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fde68a",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

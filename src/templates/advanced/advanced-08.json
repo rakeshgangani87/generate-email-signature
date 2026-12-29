@@ -1,0 +1,96 @@
+{
+  "id": "advanced-08",
+  "name": "University Department Header",
+  "category": "education",
+  "level": "advanced",
+  "audience": ["education", "individual", "nonprofit"],
+  "tags": ["university", "academic", "professor", "research", "education"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Prof. James Okafor, PhD" },
+    { "key": "jobTitle", "label": "Title / Rank", "type": "text", "placeholder": "Associate Professor of Computer Science" },
+    { "key": "department", "label": "Department", "type": "text", "placeholder": "Department of Computer Science & Engineering" },
+    { "key": "company", "label": "University", "type": "text", "placeholder": "State University" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "jokafor@stateuniv.edu" },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Faculty Profile URL", "type": "url", "placeholder": "https://cs.stateuniv.edu/faculty/jokafor" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"] },
+    { "key": "ctaUrl", "label": "Research / Lab URL", "type": "url", "placeholder": "https://cs.stateuniv.edu/labs/aiml" },
+    { "key": "ctaUrl2", "label": "Publications URL", "type": "url", "placeholder": "https://scholar.google.com/jokafor" },
+    { "key": "bannerImage", "label": "University / Department Banner", "type": "image", "accept": ["image/*"] },
+    { "key": "bannerUrl", "label": "Banner Link URL", "type": "url", "placeholder": "https://cs.stateuniv.edu" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_github", "label": "GitHub", "type": "social" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "placeholder": "The views expressed in this email are those of the author and do not necessarily reflect the official position of State University." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "90", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo", "style": "border-radius:4px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "border-left:3px solid {styles.primaryColor};padding-left:14px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:#1a1a1a;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:#333333;margin:0 0 6px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0;" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Research Lab", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl2", "label": "Publications", "bg": "{styles.secondaryColor}", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 6 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 70, "linkFieldKey": "bannerUrl", "marginTop": 12 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 9, "color": "#aaaaaa", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7b1fa2",
+    "secondaryColor": "#4a148c",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e1bee7",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

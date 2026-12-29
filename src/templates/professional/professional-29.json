@@ -1,0 +1,74 @@
+{
+  "id": "professional-29",
+  "name": "Brand Strategist",
+  "category": "marketing",
+  "level": "professional",
+  "audience": ["agency", "individual", "freelancer"],
+  "tags": ["brand", "strategy", "marketing", "creative", "consulting"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Nadia Flores" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Brand Strategist" },
+    { "key": "company", "label": "Company / Agency", "type": "text", "placeholder": "Polaris Strategy Group" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "nadia@polarissg.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://polarissg.com" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "CTA Link", "type": "url", "placeholder": "https://polarissg.com/work" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_behance", "label": "Behance", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-right:0;width:6px;background-color:{styles.primaryColor};" },
+            "children": []
+          },
+          {
+            "type": "column",
+            "attrs": { "width": "80", "valign": "top", "style": "padding:0 14px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "alt": "Profile", "style": "border-radius:50%;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};font-weight:600;margin:0 0 1px 0;text-transform:uppercase;letter-spacing:0.8px;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#666666;margin:0 0 8px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "See Our Work", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 16, "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#e63946",
+    "secondaryColor": "#1d1d1d",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#eeeeee",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

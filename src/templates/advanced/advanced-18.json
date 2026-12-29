@@ -1,0 +1,84 @@
+{
+  "id": "advanced-18",
+  "name": "Media / Podcast Show",
+  "category": "media",
+  "level": "advanced",
+  "audience": ["agency", "individual", "freelancer"],
+  "tags": ["media", "podcast", "show", "broadcast", "entertainment"],
+  "fields": [
+    { "key": "photo", "label": "Host Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Host Name", "type": "text", "required": true, "placeholder": "Jordan Lee" },
+    { "key": "jobTitle", "label": "Title / Role", "type": "text", "placeholder": "Host & Executive Producer" },
+    { "key": "company", "label": "Show / Network", "type": "text", "placeholder": "The Tech Forward Podcast" },
+    { "key": "email", "label": "Contact Email", "type": "email", "placeholder": "jordan@techforward.fm" },
+    { "key": "phone", "label": "Studio Line", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Show Website", "type": "url", "placeholder": "https://techforward.fm" },
+    { "key": "ctaUrl", "label": "Listen Now URL", "type": "url", "placeholder": "https://techforward.fm/episodes" },
+    { "key": "bannerImage", "label": "Show Banner", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://techforward.fm" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "placeholder": "The views expressed are those of the host and do not reflect the views of any sponsors or affiliates." },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" },
+    { "key": "social_tiktok", "label": "TikTok", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "border-left:4px solid {styles.primaryColor};padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:{styles.primaryColor};margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#666666;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0 0 8px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "▶ Listen Now", "bg": "#6c3fc5", "color": "#ffffff", "paddingV": 8, "paddingH": 16, "marginTop": 10 } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 100, "linkFieldKey": "bannerUrl", "marginTop": 12 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#aaaaaa", "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#6c3fc5",
+    "secondaryColor": "#4a2a8a",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#c9b8f0",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

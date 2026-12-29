@@ -1,0 +1,77 @@
+{
+  "id": "standard-34",
+  "name": "Dental Practice",
+  "category": "healthcare",
+  "level": "standard",
+  "audience": ["healthcare", "small-business"],
+  "tags": ["dental", "healthcare", "photo", "logo", "booking", "cta"],
+  "fields": [
+    { "key": "logo", "label": "Practice Logo", "type": "image", "accept": ["logo"] },
+    { "key": "photo", "label": "Dentist Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Sarah Kim", "maxLength": 60 },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "DMD, FAGD", "maxLength": 40 },
+    { "key": "specialty", "label": "Specialty", "type": "text", "placeholder": "General & Cosmetic Dentistry", "maxLength": 80 },
+    { "key": "company", "label": "Practice Name", "type": "text", "placeholder": "Bright Smiles Dental", "maxLength": 80 },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "sarah@brightsmiles.com" },
+    { "key": "bookingUrl", "label": "Booking URL", "type": "url", "placeholder": "https://brightsmiles.com/book" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "480" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:10px;" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "logo", "width": 160, "height": 44, "alt": "Practice Logo", "style": "display:block;" } }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "80", "style": "padding-right:14px;", "valign": "top" },
+            "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 68, "height": 68, "alt": "Dentist photo" } }]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;", "separator": ", ", "nextFieldKey": "credentials" } },
+              { "type": "text", "attrs": { "fieldKey": "specialty", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "style": "font-size:12px;color:#9ca3af;font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [{ "type": "button", "attrs": { "fieldKey": "bookingUrl", "label": "Book an Appointment", "marginTop": 10 } }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0891b2",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bae6fd",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

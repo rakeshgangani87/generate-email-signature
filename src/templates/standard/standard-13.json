@@ -1,0 +1,70 @@
+{
+  "id": "standard-13",
+  "name": "Three Column: Logo Info Photo",
+  "category": "corporate",
+  "level": "standard",
+  "audience": ["corporate", "agency", "small-business"],
+  "tags": ["three-column", "logo", "photo", "formal"],
+  "fields": [
+    { "key": "logo", "label": "Company Logo", "type": "image", "accept": ["logo"] },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Dana Patel", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Chief Marketing Officer", "maxLength": 80 },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Vantage Corp", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "dana@vantage.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://vantage.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "580" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "120", "valign": "middle", "style": "padding-right:12px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "logo", "width": 100, "height": 40, "alt": "Logo" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding:0 12px;border-left:1px solid {styles.dividerColor};border-right:1px solid {styles.dividerColor};" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-top:2px;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;padding-top:6px;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "prefix": " · ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "width": "80", "valign": "middle", "style": "padding-left:12px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 68, "height": 68, "alt": "Profile" } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e3a5f",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Calibri, Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#cbd5e1",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

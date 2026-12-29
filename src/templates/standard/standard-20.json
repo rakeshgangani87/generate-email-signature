@@ -1,0 +1,76 @@
+{
+  "id": "standard-20",
+  "name": "Creative Agency Vibrant",
+  "category": "agency",
+  "level": "standard",
+  "audience": ["agency", "freelancer", "individual"],
+  "tags": ["agency", "colorful", "photo", "cta", "social"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Zoe Ramirez", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Role", "type": "text", "placeholder": "Creative Director", "maxLength": 80 },
+    { "key": "company", "label": "Agency", "type": "text", "placeholder": "Neon & Co.", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "zoe@neonandco.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Portfolio", "type": "url", "placeholder": "https://neonandco.com/work" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "500" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "background-color:{styles.primaryColor};padding:8px 14px;", "valign": "middle" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:#ffffff;font-family:{styles.fontFamily};font-weight:bold;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "separator": " — ", "nextFieldKey": "company", "style": "font-size:12px;color:rgba(255,255,255,0.8);font-family:{styles.fontFamily};padding-left:8px;" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-right:14px;padding-top:10px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-top:10px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "prefix": "Portfolio: ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;padding-top:4px;font-weight:bold;" } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 8, "paddingTop": 6 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#db2777",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fbcfe8",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

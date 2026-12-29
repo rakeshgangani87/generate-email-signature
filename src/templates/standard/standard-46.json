@@ -1,0 +1,71 @@
+{
+  "id": "standard-46",
+  "name": "Accountant / CPA",
+  "category": "finance",
+  "level": "standard",
+  "audience": ["individual", "small-business", "corporate"],
+  "tags": ["accounting", "finance", "cpa", "tax", "logo", "photo"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "logo", "label": "Firm Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Patricia Lim", "maxLength": 60 },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "CPA, MBA", "maxLength": 60 },
+    { "key": "firmName", "label": "Firm Name", "type": "text", "placeholder": "Lim & Associates CPAs", "maxLength": 80 },
+    { "key": "phone", "label": "Direct Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "fax", "label": "Fax", "type": "phone", "placeholder": "+1 555 000 0001" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "patricia@limcpas.com" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://limcpas.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "500" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "logo", "width": 150, "height": 36, "alt": "Firm Logo", "style": "display:block;" } }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-right:14px;", "valign": "top" },
+            "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "alt": "Profile photo" } }]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "separator": ", ", "nextFieldKey": "credentials", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "firmName", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "prefix": "T: ", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+              { "type": "text", "attrs": { "fieldKey": "fax", "prefix": "F: ", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;" } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1d4ed8",
+    "secondaryColor": "#64748b",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dbeafe",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

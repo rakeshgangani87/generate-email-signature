@@ -1,0 +1,78 @@
+{
+  "id": "professional-04",
+  "name": "Product Designer",
+  "category": "design",
+  "level": "professional",
+  "audience": ["agency", "individual", "freelancer"],
+  "tags": ["design", "ux", "product", "creative", "photo", "portfolio"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Priya Sharma" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Senior Product Designer" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Design Studio Co." },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "priya@designstudio.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Portfolio", "type": "url", "placeholder": "https://priyasharma.design" },
+    { "key": "ctaUrl", "label": "Dribbble / Behance", "type": "url", "placeholder": "https://dribbble.com/priya" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_dribbble", "label": "Dribbble", "type": "social" },
+    { "key": "social_behance", "label": "Behance", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "80", "style": "padding-right:14px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Profile Photo", "style": "border-radius:50%;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:#1a1a1a;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:0.07em;margin:0 0 6px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "tel:" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};font-weight:600;margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 7 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Portfolio", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 16, "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#ec4899",
+    "secondaryColor": "#db2777",
+    "fontFamily": "Verdana, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fce7f3",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

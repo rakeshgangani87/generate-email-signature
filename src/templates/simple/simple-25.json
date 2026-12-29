@@ -1,0 +1,64 @@
+{
+  "id": "simple-25",
+  "name": "Nonprofit Mission",
+  "category": "nonprofit",
+  "level": "simple",
+  "audience": ["nonprofit", "individual"],
+  "tags": ["nonprofit", "mission", "charity"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Clara Osei", "maxLength": 60},
+    {"key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Program Director", "maxLength": 80},
+    {"key": "company", "label": "Organization", "type": "text", "placeholder": "Roots Forward Foundation", "maxLength": 80},
+    {"key": "missionStatement", "label": "Mission", "type": "text", "placeholder": "Empowering communities through education", "maxLength": 120},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "clara@rootsforward.org"},
+    {"key": "website", "label": "Website", "type": "url", "placeholder": "https://rootsforward.org"}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "480"},
+    "children": [
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:2px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:#111827;font-family:{styles.fontFamily};font-weight:bold;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:2px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "jobTitle", "separator": ", ", "nextFieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "missionStatement", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-style:italic;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [{"type": "divider"}]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "children": [
+          {"type": "text", "attrs": {"fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "website", "prefix": " · ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#15803d",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bbf7d0",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]}
+}

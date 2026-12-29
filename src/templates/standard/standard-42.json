@@ -1,0 +1,61 @@
+{
+  "id": "standard-42",
+  "name": "Fashion Stylist",
+  "category": "creative",
+  "level": "standard",
+  "audience": ["freelancer", "individual", "small-business"],
+  "tags": ["fashion", "style", "creative", "photo", "instagram", "social"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Celine Dubois", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Fashion Stylist", "maxLength": 80 },
+    { "key": "agency", "label": "Agency / Studio", "type": "text", "placeholder": "Dubois Style Studio", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "celine@duboisstyle.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "portfolioUrl", "label": "Portfolio URL", "type": "url", "placeholder": "https://duboisstyle.com" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_pinterest", "label": "Pinterest", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "460" },
+    "children": [{
+      "type": "row",
+      "children": [
+        {
+          "type": "column",
+          "attrs": { "width": "88", "style": "padding-right:14px;", "valign": "top" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile photo" } }]
+        },
+        {
+          "type": "column",
+          "attrs": { "valign": "top" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:17px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;font-style:italic;letter-spacing:0.5px;display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "jobTitle", "separator": " · ", "nextFieldKey": "agency", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};letter-spacing:1px;text-transform:uppercase;display:block;padding-bottom:6px;" } },
+            { "type": "divider" },
+            { "type": "text", "attrs": { "fieldKey": "portfolioUrl", "href": "{portfolioUrl}", "tag": "strong", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+            { "type": "social" }
+          ]
+        }
+      ]
+    }]
+  },
+  "styles": {
+    "primaryColor": "#be185d",
+    "secondaryColor": "#9ca3af",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fce7f3",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

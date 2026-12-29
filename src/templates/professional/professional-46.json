@@ -1,0 +1,77 @@
+{
+  "id": "professional-46",
+  "name": "Executive Assistant",
+  "category": "corporate",
+  "level": "professional",
+  "audience": ["corporate", "individual"],
+  "tags": ["executive", "assistant", "admin", "office", "corporate"],
+  "fields": [
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Lisa Park" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Executive Assistant to the CEO" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Apex Global Corp" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "lpark@apexglobal.com" },
+    { "key": "phone", "label": "Direct Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Company Website", "type": "url", "placeholder": "https://apexglobal.com" },
+    { "key": "ctaUrl", "label": "Scheduling Link", "type": "url", "placeholder": "https://calendly.com/lpark" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:16px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:16px;border-right:2px solid {styles.primaryColor};", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.primaryColor};margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:16px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Schedule a Meeting", "bg": "#1a365d", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1a365d",
+    "secondaryColor": "#2a4a7f",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#c8d8e8",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

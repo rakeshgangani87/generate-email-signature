@@ -1,0 +1,71 @@
+{
+  "id": "simple-44",
+  "name": "Dark Header Name",
+  "category": "creative",
+  "level": "simple",
+  "audience": ["individual", "freelancer"],
+  "tags": ["dark", "header", "bold"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Marcus Webb", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Brand Strategist", "maxLength": 80 },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Webb Creative", "maxLength": 80 },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "marcus@webbcreative.com" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://webbcreative.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "440" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "background-color:{styles.primaryColor};padding:10px 14px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:18px;color:#ffffff;font-family:{styles.fontFamily};font-weight:bold;letter-spacing:0.5px;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:8px 14px 4px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "jobTitle", "separator": " · ", "nextFieldKey": "company", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:0 14px 8px;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "website", "href": "{website}", "prefix": " · ", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#111827",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "'Trebuchet MS', Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#d1d5db",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "advanced-15",
+  "name": "International Company",
+  "category": "corporate",
+  "level": "advanced",
+  "audience": ["corporate", "agency"],
+  "tags": ["international", "global", "multilingual", "corporate", "enterprise"],
+  "fields": [
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jean-Pierre Dubois" },
+    { "key": "jobTitle", "label": "Title (English)", "type": "text", "placeholder": "Regional Director, EMEA" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "GlobalLink Enterprises" },
+    { "key": "department", "label": "Division", "type": "text", "placeholder": "International Operations" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "jpdubois@globallink.com" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+33 6 12 34 56 78" },
+    { "key": "officePhone", "label": "Office (HQ)", "type": "phone", "placeholder": "+1 212 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://globallink.com" },
+    { "key": "ctaUrl", "label": "Global Office Finder URL", "type": "url", "placeholder": "https://globallink.com/offices" },
+    { "key": "bannerImage", "label": "Company Banner", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://globallink.com" },
+    { "key": "disclaimer", "label": "Legal Disclaimer", "type": "textarea", "placeholder": "This communication and any attachments are for the exclusive and confidential use of the intended recipient..." },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;border-right:3px solid {styles.primaryColor};", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:{styles.primaryColor};margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-style:italic;color:#777777;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Find Our Offices", "bg": "#003087", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-top:12px;" },
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 0 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#003087",
+    "secondaryColor": "#c8a94a",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#c8a94a",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

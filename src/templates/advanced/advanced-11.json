@@ -1,0 +1,82 @@
+{
+  "id": "advanced-11",
+  "name": "University Professor",
+  "category": "education",
+  "level": "advanced",
+  "audience": ["academic", "education"],
+  "tags": ["professor", "academic", "university", "research"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Prof. Diana Chen, PhD"},
+    {"key": "jobTitle", "label": "Title / Rank", "type": "text", "placeholder": "Associate Professor"},
+    {"key": "department", "label": "Department", "type": "text", "placeholder": "Dept. of Biomedical Engineering"},
+    {"key": "company", "label": "University", "type": "text", "placeholder": "Pacific University"},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "dchen@pacific.edu"},
+    {"key": "phone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 000 0000"},
+    {"key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"]},
+    {"key": "ctaUrl", "label": "Faculty Profile URL", "type": "url", "placeholder": "https://pacific.edu/faculty/dchen"},
+    {"key": "social_linkedin", "label": "LinkedIn", "type": "social"},
+    {"key": "social_twitter", "label": "Twitter/X", "type": "social"},
+    {"key": "bannerImage", "label": "Lab / Department Banner", "type": "image", "accept": ["image/*"]},
+    {"key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://pacific.edu/biomed"},
+    {"key": "disclaimer", "label": "Disclaimer", "type": "textarea", "placeholder": "Views expressed are those of the author and do not represent the university."}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "100%"},
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": {"width": "90", "valign": "top", "style": "padding-right:16px;"},
+            "children": [
+              {"type": "image", "attrs": {"fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo", "style": "border-radius:50%;"}}
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": {"valign": "top"},
+            "children": [
+              {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:#1a1a1a;margin:0 0 2px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};font-style:italic;margin:0 0 1px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#555555;margin:0 0 1px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:#333333;margin:0 0 6px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "href": "mailto:{email}"}},
+              {"type": "text", "attrs": {"fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 6px 0;"}},
+              {"type": "social", "attrs": {"iconSize": 18, "iconSpacing": 5, "paddingTop": 4}},
+              {"type": "button", "attrs": {"fieldKey": "ctaUrl", "label": "Faculty Profile", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 8}}
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              {"type": "banner", "attrs": {"fieldKey": "bannerImage", "width": 540, "height": 70, "linkFieldKey": "bannerUrl", "marginTop": 12}},
+              {"type": "disclaimer", "attrs": {"fieldKey": "disclaimer", "fontSize": 9, "color": "#aaaaaa", "marginTop": 10}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7b1fa2",
+    "secondaryColor": "#4a148c",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e1bee7",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"]}
+}

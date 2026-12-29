@@ -1,0 +1,116 @@
+{
+  "id": "standard-56",
+  "name": "Finance & Accounting",
+  "category": "finance",
+  "level": "standard",
+  "audience": ["corporate", "individual"],
+  "tags": ["finance", "accounting", "formal", "navy", "gold"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Robert Chen" },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "CPA, CFA" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Senior Accountant" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Chen & Associates" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "robert@chenassoc.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://chenassoc.com" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-bottom:8px;border-bottom:2px solid {styles.primaryColor};" },
+            "children": [
+              {
+                "type": "table",
+                "attrs": { "width": "100%" },
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+                          { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.secondaryColor};font-weight:600;letter-spacing:0.05em;margin:0 0 2px 0;" } },
+                          { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0;" } }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "attrs": { "style": "text-align:right;" },
+                        "children": [
+                          { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0 0 2px 0;" } },
+                          { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};margin:0;", "href": "https:" } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-top:8px;" },
+            "children": [
+              {
+                "type": "table",
+                "attrs": { "width": "100%" },
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+                          { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0;", "prefix": "M: " } }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "attrs": { "style": "text-align:right;" },
+                        "children": [
+                          { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "prefix": "O: " } },
+                          { "type": "social", "attrs": { "iconSize": 16, "iconSpacing": 4, "paddingTop": 0 } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1a2744",
+    "secondaryColor": "#b8860b",
+    "fontFamily": "Georgia, serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#c8b96e",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle"] }
+}

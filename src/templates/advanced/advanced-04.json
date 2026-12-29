@@ -1,0 +1,96 @@
+{
+  "id": "advanced-04",
+  "name": "Hospital / Medical Department",
+  "category": "healthcare",
+  "level": "advanced",
+  "audience": ["healthcare", "corporate", "individual"],
+  "tags": ["hospital", "medical", "doctor", "healthcare", "clinical"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Dr. Sarah Mitchell, MD" },
+    { "key": "credentials", "label": "Credentials / Specialization", "type": "text", "placeholder": "MD, FACP — Internal Medicine" },
+    { "key": "department", "label": "Department", "type": "text", "placeholder": "Department of Internal Medicine" },
+    { "key": "company", "label": "Hospital / Health System", "type": "text", "placeholder": "St. Luke's Medical Center" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "smitchell@stlukes.org" },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Direct Line / Pager", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Provider Profile URL", "type": "url", "placeholder": "https://stlukes.org/providers/smitchell" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"] },
+    { "key": "ctaUrl", "label": "Appointment Booking URL", "type": "url", "placeholder": "https://stlukes.org/appointments" },
+    { "key": "bannerImage", "label": "Hospital / Department Banner", "type": "image", "accept": ["image/*"] },
+    { "key": "bannerUrl", "label": "Banner Link URL", "type": "url", "placeholder": "https://stlukes.org" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "disclaimer", "label": "Medical Disclaimer", "type": "textarea", "placeholder": "This communication may contain confidential patient health information protected under HIPAA. If received in error, please notify the sender immediately and destroy this communication." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "90", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo", "style": "border-radius:4px;border:2px solid {styles.primaryColor};" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:15px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#666666;font-style:italic;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.secondaryColor};text-transform:uppercase;letter-spacing:0.5px;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;font-weight:bold;margin:0 0 6px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:4px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "prefix": "Tel: " } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0;", "prefix": "Direct: " } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Book an Appointment", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 12 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 9, "color": "#999999", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0277bd",
+    "secondaryColor": "#01579b",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#b3d9f5",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

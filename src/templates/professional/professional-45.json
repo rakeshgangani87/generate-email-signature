@@ -1,0 +1,72 @@
+{
+  "id": "professional-45",
+  "name": "Grant Writer / Research Coordinator",
+  "category": "nonprofit",
+  "level": "professional",
+  "audience": ["nonprofit", "education", "individual"],
+  "tags": ["grant", "research", "nonprofit", "academic", "coordinator"],
+  "fields": [
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Dr. Carmen Reyes" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Grant Writer" },
+    { "key": "company", "label": "Organization", "type": "text", "placeholder": "Community Impact Foundation" },
+    { "key": "department", "label": "Department", "type": "text", "placeholder": "Research & Development" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "creyes@communityimpact.org" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Organization Website", "type": "url", "placeholder": "https://communityimpact.org" },
+    { "key": "ctaUrl", "label": "Research Profile URL", "type": "url", "placeholder": "https://communityimpact.org/team/creyes" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_github", "label": "GitHub", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "border-left:3px solid {styles.primaryColor};padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.primaryColor};margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-style:italic;color:#777777;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0 0 8px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:4px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Research Profile", "bg": "#2d6a4f", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#2d6a4f",
+    "secondaryColor": "#1b4332",
+    "fontFamily": "Georgia, serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#a8dadc",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

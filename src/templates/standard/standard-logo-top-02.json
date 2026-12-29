@@ -1,0 +1,77 @@
+{
+  "id": "standard-logo-top-02",
+  "name": "Logo Header",
+  "category": "small-business",
+  "level": "standard",
+  "audience": ["small-business", "agency", "corporate"],
+  "tags": ["logo", "centered", "brand-color", "social"],
+  "fields": [
+    { "key": "logo", "label": "Company Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Alex Johnson", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Account Manager", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "alex@company.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "480" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "background-color:{styles.primaryColor};padding:12px 16px;text-align:center;" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "logo", "width": 120, "height": 40, "alt": "Logo", "style": "margin:0 auto;" } }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:12px 0;text-align:center;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:#111827;font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;padding-top:2px;" } }
+          ]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:10px;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "text-align:center;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "separator": " | ", "nextFieldKey": "phone", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};" } },
+            { "type": "social" }
+          ]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#059669",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Trebuchet MS, Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#d1fae5",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "fontFamily", "fontSize", "iconStyle", "spacing"]
+  }
+}

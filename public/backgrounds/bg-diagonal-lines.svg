@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="120">
+  <defs>
+    <pattern id="diag" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#e8eaf6" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="120" fill="#f5f6fe"/>
+  <rect width="600" height="120" fill="url(#diag)"/>
+  <rect width="4" height="120" fill="#6366f1" opacity="0.6"/>
+</svg>

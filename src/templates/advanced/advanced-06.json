@@ -1,0 +1,93 @@
+{
+  "id": "advanced-06",
+  "name": "Tech Company Product Launch",
+  "category": "tech",
+  "level": "advanced",
+  "audience": ["corporate", "agency", "individual"],
+  "tags": ["tech", "product", "launch", "banner", "startup"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Taylor Kim" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Head of Product" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "NovaTech Inc." },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "tkim@novatech.io" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://novatech.io" },
+    { "key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"] },
+    { "key": "ctaUrl", "label": "Product Demo URL", "type": "url", "placeholder": "https://novatech.io/demo" },
+    { "key": "bannerImage", "label": "Product Launch Banner", "type": "image", "accept": ["image/*"] },
+    { "key": "bannerUrl", "label": "Banner Link URL", "type": "url", "placeholder": "https://novatech.io/launch" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_github", "label": "GitHub", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "placeholder": "This email may contain confidential information." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "90", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo", "style": "border-radius:50%;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:#0d1117;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;font-weight:bold;margin:0 0 6px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0;" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Try the Demo", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 8, "paddingH": 18, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 100, "linkFieldKey": "bannerUrl", "marginTop": 12 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#aaaaaa", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7c3aed",
+    "secondaryColor": "#5b21b6",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e5e7eb",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape", "backgroundColor"] }
+}

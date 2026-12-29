@@ -1,0 +1,70 @@
+{
+  "id": "standard-35",
+  "name": "Veterinary Clinic",
+  "category": "healthcare",
+  "level": "standard",
+  "audience": ["healthcare", "small-business"],
+  "tags": ["veterinary", "animal", "healthcare", "photo", "logo"],
+  "fields": [
+    { "key": "logo", "label": "Clinic Logo", "type": "image", "accept": ["logo"] },
+    { "key": "photo", "label": "Veterinarian Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Emily Brooks", "maxLength": 60 },
+    { "key": "specialty", "label": "Specialty", "type": "text", "placeholder": "Small Animal Medicine", "maxLength": 80 },
+    { "key": "company", "label": "Clinic Name", "type": "text", "placeholder": "Paws & Claws Animal Hospital", "maxLength": 80 },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "emergencyLine", "label": "Emergency Line", "type": "phone", "placeholder": "+1 555 999 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "emily@pawsandclaws.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "480" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:10px;" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "logo", "width": 160, "height": 44, "alt": "Clinic Logo", "style": "display:block;" } }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "80", "style": "padding-right:14px;", "valign": "top" },
+            "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 68, "height": 68, "alt": "Vet photo" } }]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "prefix": "Dr. ", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "specialty", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "style": "font-size:12px;color:#9ca3af;font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "prefix": "Office: ", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+              { "type": "text", "attrs": { "fieldKey": "emergencyLine", "href": "tel:{emergencyLine}", "prefix": "Emergency: ", "style": "font-size:12px;color:#dc2626;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#15803d",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bbf7d0",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

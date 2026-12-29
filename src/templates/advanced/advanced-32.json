@@ -1,0 +1,89 @@
+{
+  "id": "advanced-32",
+  "name": "Faculty Full Profile",
+  "category": "education",
+  "level": "advanced",
+  "audience": ["education", "individual"],
+  "tags": ["faculty", "professor", "university", "academic", "research"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name + Degree", "type": "text", "required": true, "placeholder": "Prof. Elena Vasquez, PhD" },
+    { "key": "jobTitle", "label": "Title / Rank", "type": "text", "placeholder": "Associate Professor of Neuroscience" },
+    { "key": "company", "label": "University", "type": "text", "placeholder": "Whitmore University" },
+    { "key": "department", "label": "Department / School", "type": "text", "placeholder": "School of Medicine & Biological Sciences" },
+    { "key": "officeLocation", "label": "Office Location", "type": "text", "placeholder": "Research Hall 304B" },
+    { "key": "email", "label": "University Email", "type": "email", "placeholder": "e.vasquez@whitmore.edu" },
+    { "key": "phone", "label": "Office Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Faculty Profile URL", "type": "url", "placeholder": "https://whitmore.edu/faculty/vasquez" },
+    { "key": "photo", "label": "Faculty Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Research / Lab URL", "type": "url", "placeholder": "https://vasquezlab.whitmore.edu" },
+    { "key": "bannerImage", "label": "Department/University Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://whitmore.edu" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_github", "label": "GitHub", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" },
+    { "key": "disclaimer", "label": "Footer", "type": "textarea", "default": "The views expressed in this communication are those of the author and do not necessarily reflect the official policy of Whitmore University." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:16px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Faculty Photo" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "border-left:3px solid {styles.primaryColor};padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;font-weight:600;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "officeLocation", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;margin:0 0 8px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:5px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Visit Research Lab", "bg": "#1a237e", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 10 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 70, "linkFieldKey": "bannerUrl", "marginTop": 12 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1a237e",
+    "secondaryColor": "#7986cb",
+    "fontFamily": "Times New Roman, Times, serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#c5cae9",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

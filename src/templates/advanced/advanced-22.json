@@ -1,0 +1,95 @@
+{
+  "id": "advanced-22",
+  "name": "HR Department Official",
+  "category": "corporate",
+  "level": "advanced",
+  "audience": ["corporate", "individual"],
+  "tags": ["hr", "human-resources", "corporate", "policies", "people"],
+  "fields": [
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Sandra Mitchell" },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "SHRM-SCP, PHR" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Chief People Officer" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Brightfield Corporation" },
+    { "key": "department", "label": "Department", "type": "text", "placeholder": "Human Resources" },
+    { "key": "email", "label": "HR Email", "type": "email", "placeholder": "smitchell@brightfield.com" },
+    { "key": "phone", "label": "HR Hotline", "type": "phone", "placeholder": "+1 800 HR HELP" },
+    { "key": "officePhone", "label": "Direct Line", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Company Website", "type": "url", "placeholder": "https://brightfield.com" },
+    { "key": "ctaUrl", "label": "Careers / Policies URL", "type": "url", "placeholder": "https://brightfield.com/careers" },
+    { "key": "bannerImage", "label": "HR Banner", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://brightfield.com/hr" },
+    { "key": "disclaimer", "label": "HR Notice", "type": "textarea", "placeholder": "This communication is from the Human Resources department and may contain confidential employment information. If you are not the intended recipient, please delete this message immediately." },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 75, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;border-right:3px solid {styles.primaryColor};", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.primaryColor};margin:0;", "separator": ", ", "nextFieldKey": "credentials" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:3px 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-style:italic;color:#777777;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Careers & Policies", "bg": "#1abc9c", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 12 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1abc9c",
+    "secondaryColor": "#16a085",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#a8e6cf",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

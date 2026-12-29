@@ -1,0 +1,78 @@
+{
+  "id": "advanced-14",
+  "name": "Musician / Artist",
+  "category": "creative",
+  "level": "advanced",
+  "audience": ["creative", "individual", "freelancer"],
+  "tags": ["musician", "artist", "creative", "social", "portfolio"],
+  "fields": [
+    {"key": "fullName", "label": "Artist Name", "type": "text", "required": true, "placeholder": "Luna Blake"},
+    {"key": "jobTitle", "label": "What You Do", "type": "text", "placeholder": "Singer-Songwriter / Producer"},
+    {"key": "email", "label": "Booking Email", "type": "email", "required": true, "placeholder": "booking@lunablake.com"},
+    {"key": "website", "label": "Official Site", "type": "url", "placeholder": "https://lunablake.com"},
+    {"key": "photo", "label": "Artist Photo", "type": "image", "accept": ["image/*"]},
+    {"key": "ctaUrl", "label": "Latest Release URL", "type": "url", "placeholder": "https://open.spotify.com/artist/..."},
+    {"key": "social_instagram", "label": "Instagram", "type": "social"},
+    {"key": "social_youtube", "label": "YouTube", "type": "social"},
+    {"key": "social_tiktok", "label": "TikTok", "type": "social"},
+    {"key": "social_twitter", "label": "Twitter/X", "type": "social"},
+    {"key": "bannerImage", "label": "Album / Tour Banner", "type": "image", "accept": ["image/*"]},
+    {"key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://lunablake.com/tour"}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "100%"},
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": {"width": "90", "valign": "top", "style": "padding-right:14px;"},
+            "children": [
+              {"type": "image", "attrs": {"fieldKey": "photo", "width": 80, "height": 80, "alt": "Artist Photo", "style": "border-radius:50%;"}}
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": {"valign": "top"},
+            "children": [
+              {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:18px;font-weight:bold;color:{styles.primaryColor};margin:0 0 2px 0;letter-spacing:-0.5px;"}},
+              {"type": "text", "attrs": {"fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#777777;font-style:italic;margin:0 0 6px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "href": "mailto:{email}"}},
+              {"type": "text", "attrs": {"fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};margin:0 0 6px 0;", "href": "{website}"}},
+              {"type": "social", "attrs": {"iconSize": 22, "iconSpacing": 7, "paddingTop": 2}},
+              {"type": "button", "attrs": {"fieldKey": "ctaUrl", "label": "🎵 Latest Release", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 8}}
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              {"type": "banner", "attrs": {"fieldKey": "bannerImage", "width": 540, "height": 110, "linkFieldKey": "bannerUrl", "marginTop": 12}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7c3aed",
+    "secondaryColor": "#6d28d9",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#ddd6fe",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape", "backgroundColor"]}
+}

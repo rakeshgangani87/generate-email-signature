@@ -1,0 +1,65 @@
+{
+  "id": "simple-10",
+  "name": "Title Before Name",
+  "category": "corporate",
+  "level": "simple",
+  "audience": ["corporate", "individual"],
+  "tags": ["title-first", "hierarchy", "formal"],
+  "fields": [
+    {"key": "jobTitle", "label": "Job Title", "type": "text", "required": true, "placeholder": "Head of Marketing", "maxLength": 80},
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Morgan Lee", "maxLength": 60},
+    {"key": "company", "label": "Company", "type": "text", "placeholder": "Apex Corp", "maxLength": 80},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "morgan@apex.com"},
+    {"key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000"},
+    {"key": "website", "label": "Website", "type": "url", "placeholder": "https://apex.com"}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "440"},
+    "children": [
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:3px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};letter-spacing:1px;text-transform:uppercase;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:3px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "strong", "style": "font-size:20px;color:#111827;font-family:{styles.fontFamily};font-weight:bold;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [{"type": "divider"}]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "children": [
+          {"type": "text", "attrs": {"fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "phone", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "website", "prefix": " · ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#6366f1",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e0e7ff",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]}
+}

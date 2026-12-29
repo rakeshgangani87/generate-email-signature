@@ -1,0 +1,77 @@
+{
+  "id": "professional-24",
+  "name": "Law Firm Partner",
+  "category": "legal",
+  "level": "professional",
+  "audience": ["legal", "corporate", "individual"],
+  "tags": ["law", "attorney", "partner", "legal", "firm"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Marcus T. Williams" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Partner" },
+    { "key": "credentials", "label": "Bar Admissions / Credentials", "type": "text", "placeholder": "J.D., LL.M." },
+    { "key": "company", "label": "Firm Name", "type": "text", "placeholder": "Williams & Associates LLP" },
+    { "key": "department", "label": "Practice Area", "type": "text", "placeholder": "Corporate Litigation" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "mwilliams@wafirm.com" },
+    { "key": "phone", "label": "Direct Line", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Main Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Firm Website", "type": "url", "placeholder": "https://wafirm.com" },
+    { "key": "address", "label": "Office Address", "type": "text", "placeholder": "1 Liberty Plaza, Suite 2800, New York, NY 10006" },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "disclaimer", "label": "Legal Disclaimer", "type": "textarea", "default": "CONFIDENTIALITY NOTICE: This email and any attachments are for the exclusive and confidential use of the intended recipient. If you are not the intended recipient, please do not read, distribute, or take action in reliance upon this message." },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "85", "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 90, "alt": "Attorney Photo", "style": "border-radius:2px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "border-left:1px solid {styles.dividerColor};padding-left:16px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:Georgia, serif;font-size:15px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};margin:0 0 2px 0;font-style:italic;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:Georgia, serif;font-size:{styles.fontSize}px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 10px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:6px 0 2px 0;", "prefix": "D: " } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#333333;margin:0 0 2px 0;", "prefix": "O: " } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0 0 4px 0;", "href": "https:" } },
+              { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;margin:0;" } },
+              { "type": "social", "attrs": { "iconSize": 16, "iconSpacing": 5, "paddingTop": 8 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 9, "color": "#999999", "marginTop": 14 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#8b1a1a",
+    "secondaryColor": "#1a1a2e",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 12,
+    "lineHeight": 1.4,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

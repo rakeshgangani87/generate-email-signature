@@ -1,0 +1,88 @@
+{
+  "id": "simple-31",
+  "name": "Consultant Tagline",
+  "category": "freelancer",
+  "level": "simple",
+  "audience": ["freelancer", "corporate"],
+  "tags": ["consultant", "specialist", "booking"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Sam Torres", "maxLength": 60 },
+    { "key": "tagline", "label": "Specialty", "type": "text", "placeholder": "Specializing in digital transformation", "default": "Specializing in digital transformation", "maxLength": 100 },
+    { "key": "yearsExp", "label": "Experience", "type": "text", "placeholder": "15+ years experience", "default": "15+ years experience", "maxLength": 60 },
+    { "key": "company", "label": "Firm / Practice", "type": "text", "placeholder": "Torres Consulting", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "sam@torresconsulting.com" },
+    { "key": "bookingUrl", "label": "Booking URL", "type": "url", "placeholder": "https://calendly.com/sam", "default": "https://calendly.com/name" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "460" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "tagline", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};font-style:italic;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "yearsExp", "separator": " · ", "nextFieldKey": "company", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:6px 0;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "bookingUrl", "href": "{bookingUrl}", "prefix": " · ", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" } }
+          ]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7c3aed",
+    "secondaryColor": "#9ca3af",
+    "fontFamily": "'Trebuchet MS', Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#ede9fe",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

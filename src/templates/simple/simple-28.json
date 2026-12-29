@@ -1,0 +1,87 @@
+{
+  "id": "simple-28",
+  "name": "Personal Brand Website",
+  "category": "individual",
+  "level": "simple",
+  "audience": ["individual", "freelancer"],
+  "tags": ["personal-brand", "website-first", "minimal"],
+  "fields": [
+    { "key": "website", "label": "Personal Website", "type": "url", "required": true, "placeholder": "https://yourname.com" },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jane Smith", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Creative Director", "maxLength": 80 },
+    { "key": "tagline", "label": "Tagline", "type": "text", "placeholder": "I build things for the web", "default": "I build things for the web", "maxLength": 100 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "jane@yourname.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "420" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:4px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "website", "href": "{website}", "style": "font-size:20px;font-weight:bold;color:{styles.primaryColor};font-family:{styles.fontFamily};text-decoration:none;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-top:4px;padding-bottom:4px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "separator": " · ", "nextFieldKey": "jobTitle", "style": "font-size:15px;color:#111827;font-family:{styles.fontFamily};font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "tagline", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};font-style:italic;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:6px 0;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#555555;font-family:{styles.fontFamily};" }
+          }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#6366f1",
+    "secondaryColor": "#9ca3af",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e0e7ff",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

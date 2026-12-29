@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Signature preview scale container */
+.sig-preview-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.sig-preview-inner {
+  transform-origin: top left;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Card hover ring colors */
+.card-simple:hover     { box-shadow: 0 0 0 2px #10b981; }
+.card-standard:hover   { box-shadow: 0 0 0 2px #3b82f6; }
+.card-professional:hover { box-shadow: 0 0 0 2px #8b5cf6; }
+.card-advanced:hover   { box-shadow: 0 0 0 2px #f59e0b; }

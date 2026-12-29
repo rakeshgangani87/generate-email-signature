@@ -1,0 +1,65 @@
+{
+  "id": "simple-27",
+  "name": "Warm Personal",
+  "category": "individual",
+  "level": "simple",
+  "audience": ["individual"],
+  "tags": ["warm", "personal", "friendly"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Sophie Laurent", "maxLength": 60},
+    {"key": "jobTitle", "label": "What You Do", "type": "text", "placeholder": "Wellness Coach", "maxLength": 80},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "sophie@sophielaurent.com"},
+    {"key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000"},
+    {"key": "website", "label": "Website", "type": "url", "placeholder": "https://sophielaurent.com"},
+    {"key": "tagline", "label": "Personal Tagline", "type": "text", "placeholder": "Here to help you thrive", "maxLength": 100}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "440"},
+    "children": [
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:2px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "strong", "style": "font-size:17px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:4px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "jobTitle", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "tagline", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-style:italic;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:8px;"}, "children": [{"type": "divider"}]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "children": [
+          {"type": "text", "attrs": {"fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "phone", "prefix": " · ", "href": "tel:{phone}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "website", "prefix": " · ", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#be185d",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fce7f3",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]}
+}

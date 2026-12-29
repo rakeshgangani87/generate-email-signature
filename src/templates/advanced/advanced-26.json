@@ -1,0 +1,85 @@
+{
+  "id": "advanced-26",
+  "name": "Sports Organization",
+  "category": "sports",
+  "level": "advanced",
+  "audience": ["corporate", "individual"],
+  "tags": ["sports", "team", "athletics", "organization", "bold"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Marcus Rivera" },
+    { "key": "jobTitle", "label": "Title / Role", "type": "text", "placeholder": "Head Coach" },
+    { "key": "company", "label": "Team / Organization", "type": "text", "placeholder": "Ironclad FC" },
+    { "key": "department", "label": "Division / Sport", "type": "text", "placeholder": "Men's Soccer" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "mrivera@ironcladfc.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://ironcladfc.com" },
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Tickets / Schedule URL", "type": "url", "placeholder": "https://ironcladfc.com/schedule" },
+    { "key": "bannerImage", "label": "Team Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://ironcladfc.com" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "default": "This communication is intended for the recipient only. All content is property of Ironclad FC." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "background-color:{styles.primaryColor};padding:12px 16px;", "valign": "top", "width": "80" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding:12px 16px;border-left:4px solid {styles.primaryColor};", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:17px;font-weight:900;color:{styles.primaryColor};margin:0 0 1px 0;text-transform:uppercase;letter-spacing:0.5px;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 1px 0;text-transform:uppercase;letter-spacing:1px;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#555555;margin:0 0 8px 0;", "separator": " · ", "nextFieldKey": "department" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:5px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:0;", "href": "tel:" } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Schedule", "bg": "#cc2200", "color": "#ffffff", "paddingV": 7, "paddingH": 16, "marginTop": 10 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 10 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#cc2200",
+    "secondaryColor": "#003087",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

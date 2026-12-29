@@ -1,0 +1,88 @@
+{
+  "id": "advanced-12",
+  "name": "Sales Executive with Meeting Link",
+  "category": "corporate",
+  "level": "advanced",
+  "audience": ["corporate", "sales"],
+  "tags": ["sales", "executive", "cta", "booking", "calendar"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Ryan Walsh"},
+    {"key": "jobTitle", "label": "Title", "type": "text", "placeholder": "VP of Sales"},
+    {"key": "company", "label": "Company", "type": "text", "placeholder": "Momentum Corp"},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "rwalsh@momentum.com"},
+    {"key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000"},
+    {"key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"]},
+    {"key": "ctaUrl", "label": "Book a Meeting", "type": "url", "placeholder": "https://calendly.com/ryan-walsh"},
+    {"key": "ctaUrl2", "label": "Demo Video URL", "type": "url", "placeholder": "https://loom.com/share/..."},
+    {"key": "social_linkedin", "label": "LinkedIn", "type": "social"},
+    {"key": "social_twitter", "label": "Twitter/X", "type": "social"},
+    {"key": "bannerImage", "label": "Promo Banner", "type": "image", "accept": ["image/*"]},
+    {"key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://momentum.com/offer"},
+    {"key": "disclaimer", "label": "Disclaimer", "type": "textarea", "placeholder": "This email is confidential and intended for the recipient only."}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "100%"},
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": {"width": "85", "valign": "top", "style": "padding-right:14px;"},
+            "children": [
+              {"type": "image", "attrs": {"fieldKey": "photo", "width": 76, "height": 76, "alt": "Photo", "style": "border-radius:50%;"}}
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": {"valign": "top"},
+            "children": [
+              {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:#111111;margin:0 0 2px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};font-weight:600;margin:0 0 1px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0 0 6px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "href": "mailto:{email}"}},
+              {"type": "text", "attrs": {"fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 6px 0;"}},
+              {"type": "social", "attrs": {"iconSize": 18, "iconSpacing": 5, "paddingTop": 2}}
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": {"width": "140", "valign": "top", "style": "padding-left:14px;border-left:1px solid #eeeeee;"},
+            "children": [
+              {"type": "button", "attrs": {"fieldKey": "ctaUrl", "label": "📅 Book a Meeting", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 8, "paddingH": 14, "marginTop": 0}},
+              {"type": "button", "attrs": {"fieldKey": "ctaUrl2", "label": "▶ Watch Demo", "bg": "#f8fafc", "color": "{styles.primaryColor}", "paddingV": 8, "paddingH": 14, "marginTop": 6}}
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              {"type": "banner", "attrs": {"fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 12}},
+              {"type": "disclaimer", "attrs": {"fieldKey": "disclaimer", "fontSize": 9, "color": "#aaaaaa", "marginTop": 10}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#2563eb",
+    "secondaryColor": "#1e40af",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bfdbfe",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape", "backgroundColor"]}
+}

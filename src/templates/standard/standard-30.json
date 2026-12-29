@@ -1,0 +1,77 @@
+{
+  "id": "standard-30",
+  "name": "Banking & Finance",
+  "category": "finance",
+  "level": "standard",
+  "audience": ["corporate", "individual"],
+  "tags": ["finance", "banking", "compliance", "photo", "logo"],
+  "fields": [
+    { "key": "logo", "label": "Bank/Firm Logo", "type": "image", "accept": ["logo"] },
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jane Smith", "maxLength": 60 },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "CFA, CFP", "maxLength": 40 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Wealth Advisor", "maxLength": 80 },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Capital Bank", "maxLength": 80 },
+    { "key": "phone", "label": "Direct Line", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "jane@capitalbank.com" },
+    { "key": "complianceNote", "label": "Compliance Disclosure", "type": "textarea", "placeholder": "Securities offered through Member FINRA/SIPC." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "520" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:10px;" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "logo", "width": 180, "height": 44, "alt": "Bank Logo", "style": "display:block;" } }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-right:14px;", "valign": "top" },
+            "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile photo" } }]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;", "separator": ", ", "nextFieldKey": "credentials" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "style": "font-size:12px;color:#9ca3af;font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "tag": "strong", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;", "suffix": "" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "prefix": " · ", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [{ "type": "disclaimer", "attrs": { "fieldKey": "complianceNote", "marginTop": 10, "fontSize": 10 } }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e3a5f",
+    "secondaryColor": "#64748b",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#cbd5e1",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

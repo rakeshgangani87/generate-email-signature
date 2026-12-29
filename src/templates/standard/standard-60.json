@@ -1,0 +1,83 @@
+{
+  "id": "standard-60",
+  "name": "Hospitality / Hotel",
+  "category": "hospitality",
+  "level": "standard",
+  "audience": ["corporate", "individual"],
+  "tags": ["hospitality", "hotel", "elegant", "teal", "gold"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Marie Dupont" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "General Manager" },
+    { "key": "company", "label": "Property Name", "type": "text", "placeholder": "The Grand Hotel" },
+    { "key": "address", "label": "Address", "type": "text", "placeholder": "1 Grand Plaza, New York, NY 10001" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "marie@thegrandhotel.com" },
+    { "key": "phone", "label": "Direct Line", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://thegrandhotel.com" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding:0;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:Georgia,serif;font-size:16px;font-weight:bold;color:{styles.primaryColor};letter-spacing:0.05em;margin:0 0 1px 0;" } },
+              { "type": "divider", "attrs": { "style": "border-top-color:{styles.secondaryColor};border-top-width:1px;margin:4px 0;" } },
+              {
+                "type": "table",
+                "attrs": { "width": "100%" },
+                "children": [
+                  {
+                    "type": "row",
+                    "children": [
+                      {
+                        "type": "column",
+                        "children": [
+                          { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:Georgia,serif;font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0 0 1px 0;" } },
+                          { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:Georgia,serif;font-size:11px;color:#666666;font-style:italic;margin:0;" } }
+                        ]
+                      },
+                      {
+                        "type": "column",
+                        "attrs": { "style": "text-align:right;" },
+                        "children": [
+                          { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+                          { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "tel:" } },
+                          { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};margin:0;", "href": "https:" } }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;margin:5px 0 0 0;" } },
+              { "type": "social", "attrs": { "iconSize": 16, "iconSpacing": 4, "paddingTop": 6 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0f766e",
+    "secondaryColor": "#b7891c",
+    "fontFamily": "Georgia, serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#b7891c",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle"] }
+}

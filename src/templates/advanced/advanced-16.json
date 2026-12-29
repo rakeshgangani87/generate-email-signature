@@ -1,0 +1,90 @@
+{
+  "id": "advanced-16",
+  "name": "E-commerce Promo Banner",
+  "category": "e-commerce",
+  "level": "advanced",
+  "audience": ["e-commerce", "small-business", "agency"],
+  "tags": ["ecommerce", "retail", "promo", "banner", "shop"],
+  "fields": [
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Emma Stone" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Head of Customer Experience" },
+    { "key": "company", "label": "Store Name", "type": "text", "placeholder": "LuminShop" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "emma@luminshop.com" },
+    { "key": "phone", "label": "Support Phone", "type": "phone", "placeholder": "+1 800 000 0000" },
+    { "key": "website", "label": "Store URL", "type": "url", "placeholder": "https://luminshop.com" },
+    { "key": "ctaUrl", "label": "Shop Now URL", "type": "url", "placeholder": "https://luminshop.com/sale" },
+    { "key": "bannerImage", "label": "Promo Banner", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://luminshop.com/promo" },
+    { "key": "disclaimer", "label": "Promo Terms", "type": "textarea", "placeholder": "Offer valid while supplies last. Terms and conditions apply." },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "social_tiktok", "label": "TikTok", "type": "social" },
+    { "key": "social_pinterest", "label": "Pinterest", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 75, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;border-right:3px solid {styles.primaryColor};", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.primaryColor};margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#666666;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Shop the Sale →", "bg": "#ff4f00", "color": "#ffffff", "paddingV": 8, "paddingH": 16, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 100, "linkFieldKey": "bannerUrl", "marginTop": 12 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#aaaaaa", "marginTop": 8 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#ff4f00",
+    "secondaryColor": "#cc3d00",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#ffccb3",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

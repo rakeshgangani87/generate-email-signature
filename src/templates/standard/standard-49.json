@@ -1,0 +1,71 @@
+{
+  "id": "standard-49",
+  "name": "Beauty & Salon",
+  "category": "individual",
+  "level": "standard",
+  "audience": ["individual", "small-business", "freelancer"],
+  "tags": ["beauty", "salon", "hair", "photo", "booking", "social"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "logo", "label": "Salon Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Stylist Name", "type": "text", "required": true, "placeholder": "Valentina Cruz", "maxLength": 60 },
+    { "key": "specialty", "label": "Specialty", "type": "text", "placeholder": "Master Colorist & Balayage Specialist", "maxLength": 100 },
+    { "key": "salonName", "label": "Salon Name", "type": "text", "placeholder": "Cruz Hair Studio", "maxLength": 80 },
+    { "key": "phone", "label": "Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "valentina@cruzhair.com" },
+    { "key": "bookingUrl", "label": "Booking URL", "type": "url", "placeholder": "https://cruzhair.com/book" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "460" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "88", "style": "padding-right:14px;", "valign": "top" },
+            "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Stylist photo" } }]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "logo", "width": 120, "height": 30, "alt": "Salon Logo", "style": "display:block;margin-bottom:4px;" } },
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "specialty", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};font-style:italic;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "salonName", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "social" }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [{ "type": "button", "attrs": { "fieldKey": "bookingUrl", "label": "Book Your Appointment", "marginTop": 10 } }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#db2777",
+    "secondaryColor": "#9ca3af",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fce7f3",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

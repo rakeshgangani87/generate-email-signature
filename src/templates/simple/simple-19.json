@@ -1,0 +1,59 @@
+{
+  "id": "simple-19",
+  "name": "Executive Brief",
+  "category": "corporate",
+  "level": "simple",
+  "audience": ["corporate", "executive"],
+  "tags": ["executive", "brief", "minimal"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Robert Chen", "maxLength": 60},
+    {"key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Chief Executive Officer", "maxLength": 80},
+    {"key": "company", "label": "Company", "type": "text", "placeholder": "Vantage Partners", "maxLength": 80},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "rchen@vantagepartners.com"},
+    {"key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000"}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "400"},
+    "children": [
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:1px;border-left:3px solid {styles.primaryColor};padding-left:10px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "strong", "style": "font-size:18px;color:#111827;font-family:{styles.fontFamily};font-weight:bold;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:2px;border-left:3px solid {styles.primaryColor};padding-left:10px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};letter-spacing:0.5px;"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-bottom:10px;border-left:3px solid {styles.primaryColor};padding-left:10px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "company", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};"}}
+        ]}]
+      },
+      {
+        "type": "row",
+        "children": [{"type": "column", "attrs": {"style": "padding-left:10px;"}, "children": [
+          {"type": "text", "attrs": {"fieldKey": "email", "href": "mailto:{email}", "style": "font-size:11px;color:#333333;font-family:{styles.fontFamily};"}},
+          {"type": "text", "attrs": {"fieldKey": "phone", "prefix": " · ", "style": "font-size:11px;color:#333333;font-family:{styles.fontFamily};"}}
+        ]}]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e293b",
+    "secondaryColor": "#64748b",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#cbd5e1",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]}
+}

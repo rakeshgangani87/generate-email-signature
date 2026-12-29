@@ -1,0 +1,85 @@
+{
+  "id": "advanced-38",
+  "name": "Fashion / Lifestyle Brand",
+  "category": "fashion",
+  "level": "advanced",
+  "audience": ["agency", "individual", "small-business"],
+  "tags": ["fashion", "lifestyle", "brand", "style", "luxury", "advanced"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Isabelle Laurent" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Creative Director" },
+    { "key": "company", "label": "Brand", "type": "text", "placeholder": "Maison Laurent" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "isabelle@maisonlaurent.com" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Shop / Portfolio", "type": "url", "placeholder": "https://maisonlaurent.com" },
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Shop Now / Lookbook", "type": "url", "placeholder": "https://maisonlaurent.com/lookbook" },
+    { "key": "bannerImage", "label": "Campaign Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://maisonlaurent.com/new" },
+    { "key": "disclaimer", "label": "Footer Note", "type": "textarea", "placeholder": "Unsubscribe | Privacy Policy" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_pinterest", "label": "Pinterest", "type": "social" },
+    { "key": "social_tiktok", "label": "TikTok", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 75, "height": 75, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding:0;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:{styles.primaryColor};letter-spacing:1px;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;text-transform:uppercase;letter-spacing:1.5px;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:13px;font-weight:bold;color:{styles.secondaryColor};letter-spacing:2px;text-transform:uppercase;margin:0 0 6px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:4px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 4px 0;" } },
+              { "type": "social", "attrs": { "iconSize": 20, "iconSpacing": 6, "paddingTop": 4 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Lookbook", "bg": "#1a1a1a", "color": "#ffffff", "paddingV": 7, "paddingH": 18, "marginTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-top:12px;" },
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 100, "linkFieldKey": "bannerUrl", "marginTop": 0 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#aaaaaa", "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1a1a1a",
+    "secondaryColor": "#c8a96e",
+    "fontFamily": "Georgia, serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#e5e5e5",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

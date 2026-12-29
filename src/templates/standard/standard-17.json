@@ -1,0 +1,69 @@
+{
+  "id": "standard-17",
+  "name": "Healthcare Professional",
+  "category": "healthcare",
+  "level": "standard",
+  "audience": ["corporate", "individual"],
+  "tags": ["healthcare", "photo", "logo", "formal"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "logo", "label": "Hospital / Clinic Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Dr. Sarah Chen, MD", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Specialty / Title", "type": "text", "placeholder": "Cardiologist", "maxLength": 80 },
+    { "key": "company", "label": "Hospital / Clinic", "type": "text", "placeholder": "City Medical Center", "maxLength": 80 },
+    { "key": "department", "label": "Department", "type": "text", "placeholder": "Dept. of Cardiology", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "s.chen@citymedical.org" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "fax", "label": "Fax", "type": "phone", "placeholder": "+1 555 000 0001" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://citymedical.org" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "520" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-right:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile" } },
+              { "type": "image", "attrs": { "fieldKey": "logo", "width": 72, "height": 28, "alt": "Logo", "style": "display:block;margin-top:8px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "border-left:2px solid {styles.primaryColor};padding-left:14px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-top:1px;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "style": "font-size:11px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:5px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;padding-top:6px;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": "Tel: ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "fax", "prefix": "Fax: ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;" } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0369a1",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bae6fd",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

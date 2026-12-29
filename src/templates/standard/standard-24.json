@@ -1,0 +1,85 @@
+{
+  "id": "standard-24",
+  "name": "Finance & Wealth",
+  "category": "finance",
+  "level": "standard",
+  "audience": ["corporate", "individual"],
+  "tags": ["finance", "photo", "logo", "formal", "disclaimer"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "logo", "label": "Firm Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Robert Ashford, CFA", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Wealth Management Advisor", "maxLength": 80 },
+    { "key": "company", "label": "Firm", "type": "text", "placeholder": "Ashford Capital Group", "maxLength": 80 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "r.ashford@ashfordcapital.com" },
+    { "key": "phone", "label": "Direct Line", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://ashfordcapital.com" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "520" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-right:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-top:1px;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:5px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;padding-top:6px;" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "prefix": "Direct: ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:5px;" } },
+              { "type": "social" }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "width": "100", "valign": "middle", "style": "padding-left:12px;border-left:1px solid {styles.dividerColor};" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "logo", "width": 88, "height": 36, "alt": "Firm Logo" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-top:8px;border-top:1px solid {styles.dividerColor};" },
+            "children": [
+              { "type": "disclaimer", "attrs": { "text": "This communication is for informational purposes only and does not constitute investment advice.", "style": "font-size:10px;color:#9ca3af;font-family:{styles.fontFamily};" } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e3a5f",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#cbd5e1",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

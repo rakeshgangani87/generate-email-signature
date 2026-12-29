@@ -1,0 +1,61 @@
+{
+  "id": "standard-52",
+  "name": "Startup Investor",
+  "category": "finance",
+  "level": "standard",
+  "audience": ["individual", "corporate"],
+  "tags": ["venture", "investment", "startup", "finance", "photo", "social"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Elliott Park", "maxLength": 60 },
+    { "key": "role", "label": "Role", "type": "text", "placeholder": "Partner", "maxLength": 60 },
+    { "key": "firmName", "label": "Fund / Firm", "type": "text", "placeholder": "Apex Ventures", "maxLength": 80 },
+    { "key": "focus", "label": "Investment Focus", "type": "text", "placeholder": "Pre-Seed · SaaS · AI/ML", "maxLength": 100 },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "elliott@apexventures.com" },
+    { "key": "portfolioUrl", "label": "Portfolio URL", "type": "url", "placeholder": "https://apexventures.com/portfolio" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter / X", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "460" },
+    "children": [{
+      "type": "row",
+      "children": [
+        {
+          "type": "column",
+          "attrs": { "width": "88", "style": "padding-right:14px;", "valign": "top" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 72, "height": 72, "alt": "Profile photo" } }]
+        },
+        {
+          "type": "column",
+          "attrs": { "valign": "top" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "role", "separator": ", ", "nextFieldKey": "firmName", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "focus", "style": "font-size:11px;color:#9ca3af;font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+            { "type": "divider" },
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+            { "type": "text", "attrs": { "fieldKey": "portfolioUrl", "href": "{portfolioUrl}", "tag": "strong", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;" } },
+            { "type": "social" }
+          ]
+        }
+      ]
+    }]
+  },
+  "styles": {
+    "primaryColor": "#111827",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e5e7eb",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

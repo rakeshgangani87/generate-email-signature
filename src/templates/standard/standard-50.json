@@ -1,0 +1,78 @@
+{
+  "id": "standard-50",
+  "name": "Immigration Attorney",
+  "category": "legal",
+  "level": "standard",
+  "audience": ["individual", "small-business"],
+  "tags": ["legal", "immigration", "attorney", "photo", "logo", "disclaimer"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "logo", "label": "Firm Logo", "type": "image", "accept": ["logo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Ana Flores, Esq.", "maxLength": 60 },
+    { "key": "barAdmissions", "label": "Bar Admissions", "type": "text", "placeholder": "CA Bar #123456 | TX Bar #654321", "maxLength": 100 },
+    { "key": "firmName", "label": "Firm Name", "type": "text", "placeholder": "Flores Immigration Law", "maxLength": 80 },
+    { "key": "phone", "label": "Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "ana@floresimmigration.com" },
+    { "key": "consultUrl", "label": "Consultation URL", "type": "url", "placeholder": "https://floresimmigration.com/consult" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "text", "placeholder": "This communication does not constitute legal advice and does not create an attorney-client relationship.", "maxLength": 300 }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "500" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "logo", "width": 150, "height": 36, "alt": "Firm Logo", "style": "display:block;" } }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-right:14px;", "valign": "top" },
+            "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "alt": "Profile photo" } }]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "barAdmissions", "style": "font-size:11px;color:#9ca3af;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "firmName", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;padding-top:4px;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "consultUrl", "href": "{consultUrl}", "prefix": "Free Consult: ", "tag": "strong", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;" } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [{ "type": "disclaimer", "attrs": { "fieldKey": "disclaimer" } }]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#7c2d12",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fed7aa",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

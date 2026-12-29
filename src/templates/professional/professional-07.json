@@ -1,0 +1,84 @@
+{
+  "id": "professional-07",
+  "name": "Attorney / Lawyer",
+  "category": "legal",
+  "level": "professional",
+  "audience": ["legal", "corporate", "individual"],
+  "tags": ["legal", "attorney", "lawyer", "formal", "serif", "disclaimer"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "James R. Harrison" },
+    { "key": "credentials", "label": "Bar Credentials", "type": "text", "placeholder": "Esq., J.D." },
+    { "key": "jobTitle", "label": "Title / Practice Area", "type": "text", "placeholder": "Partner – Corporate Law" },
+    { "key": "company", "label": "Firm Name", "type": "text", "placeholder": "Harrison & Webb LLP" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "jharrison@harrisonwebb.com" },
+    { "key": "phone", "label": "Direct Line", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Main Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "fax", "label": "Fax", "type": "phone", "placeholder": "+1 555 222 0000" },
+    { "key": "address", "label": "Office Address", "type": "text", "placeholder": "100 Park Ave, Suite 2000, New York, NY 10017" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://harrisonwebb.com" },
+    { "key": "disclaimer", "label": "Legal Disclaimer", "type": "textarea", "default": "This communication is from a law firm and may be protected by attorney-client privilege. If you are not the intended recipient, please notify the sender immediately." },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "80", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Profile Photo", "style": "border-radius:4px;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "border-left:2px solid {styles.secondaryColor};padding-left:16px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:Georgia,serif;font-size:16px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "span", "style": "font-family:Georgia,serif;font-size:11px;color:{styles.secondaryColor};font-style:italic;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:4px 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:Georgia,serif;font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0 0 7px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "prefix": "D: " } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "prefix": "O: " } },
+              { "type": "text", "attrs": { "fieldKey": "fax", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#888888;margin:0 0 4px 0;", "prefix": "F: " } },
+              { "type": "text", "attrs": { "fieldKey": "address", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 16, "iconSpacing": 4, "paddingTop": 7 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#999999", "marginTop": 14 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1e3a5f",
+    "secondaryColor": "#8b6914",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#ddd",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

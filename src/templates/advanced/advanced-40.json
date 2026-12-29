@@ -1,0 +1,95 @@
+{
+  "id": "advanced-40",
+  "name": "Research Institution / Think Tank",
+  "category": "academic",
+  "level": "advanced",
+  "audience": ["education", "nonprofit", "corporate"],
+  "tags": ["research", "think-tank", "academic", "policy", "institution", "advanced"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Prof. Richard Okafor, PhD" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Senior Research Fellow" },
+    { "key": "company", "label": "Institution", "type": "text", "placeholder": "Global Policy Institute" },
+    { "key": "department", "label": "Program / Division", "type": "text", "placeholder": "Climate & Sustainability Policy" },
+    { "key": "credentials", "label": "Credentials / Degrees", "type": "text", "placeholder": "PhD Economics | Harvard | Oxford Fellow" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "r.okafor@globalpolicy.org" },
+    { "key": "phone", "label": "Office", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Publications / Profile", "type": "url", "placeholder": "https://globalpolicy.org/team/okafor" },
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Latest Report / Paper", "type": "url", "placeholder": "https://globalpolicy.org/research" },
+    { "key": "bannerImage", "label": "Institute Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://globalpolicy.org" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "placeholder": "The views expressed are those of the author and do not represent the official position of the institution." },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-right:16px;" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-right:14px;border-right:3px solid #374151;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#888888;font-style:italic;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:{styles.secondaryColor};margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:10px;color:#aaaaaa;margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top", "style": "padding-left:14px;" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 5 } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "Read Latest Research", "bg": "#374151", "color": "#ffffff", "paddingV": 6, "paddingH": 14, "marginTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-top:12px;" },
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 0 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 10 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#374151",
+    "secondaryColor": "#1f2937",
+    "fontFamily": "Georgia, serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#e5e7eb",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

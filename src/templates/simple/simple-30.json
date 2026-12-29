@@ -1,0 +1,101 @@
+{
+  "id": "simple-30",
+  "name": "Sales Territory",
+  "category": "corporate",
+  "level": "simple",
+  "audience": ["corporate", "individual"],
+  "tags": ["sales", "territory", "business"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jordan Casey", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Regional Sales Manager", "maxLength": 80 },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Apex Solutions", "maxLength": 80 },
+    { "key": "territory", "label": "Territory / Region", "type": "text", "placeholder": "Northeast US", "default": "Northeast US", "maxLength": 80 },
+    { "key": "phone", "label": "Mobile", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "jordan@apexsolutions.com" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://apexsolutions.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "460" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "jobTitle", "separator": " | ", "nextFieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "territory", "prefix": "Territory: ", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:6px 0;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:14px;font-weight:bold;color:#333333;font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "officePhone", "prefix": " · Office: ", "style": "font-size:12px;color:#555555;font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "website", "href": "{website}", "prefix": " · ", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0369a1",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bae6fd",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

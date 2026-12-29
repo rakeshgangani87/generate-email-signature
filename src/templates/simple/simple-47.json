@@ -1,0 +1,89 @@
+{
+  "id": "simple-47",
+  "name": "Wedding Planner",
+  "category": "events",
+  "level": "simple",
+  "audience": ["individual", "freelancer"],
+  "tags": ["wedding", "events", "planner"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Isabelle Monroe", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Wedding Planner", "default": "Wedding Planner", "maxLength": 80 },
+    { "key": "company", "label": "Studio Name", "type": "text", "placeholder": "Monroe Weddings & Events", "maxLength": 80 },
+    { "key": "phone", "label": "Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "isabelle@monroeweddings.com" },
+    { "key": "website", "label": "Portfolio", "type": "url", "placeholder": "https://monroeweddings.com" },
+    { "key": "instagram", "label": "Instagram", "type": "url", "placeholder": "https://instagram.com/monroeweddings" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "440" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:16px;color:{styles.primaryColor};font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "jobTitle", "separator": " · ", "nextFieldKey": "company", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding:5px 0;" },
+          "children": [{ "type": "divider" }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:3px;" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" } },
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "website", "href": "{website}", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "instagram", "href": "{instagram}", "prefix": " · ", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#be185d",
+    "secondaryColor": "#9ca3af",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fce7f3",
+    "dividerStyle": "dashed",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

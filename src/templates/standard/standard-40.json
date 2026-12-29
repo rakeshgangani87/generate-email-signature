@@ -1,0 +1,59 @@
+{
+  "id": "standard-40",
+  "name": "Software Engineer",
+  "category": "technology",
+  "level": "standard",
+  "audience": ["individual", "corporate"],
+  "tags": ["tech", "software", "engineering", "github", "photo", "social"],
+  "fields": [
+    { "key": "photo", "label": "Profile Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Alex Rivera", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Software Engineer", "maxLength": 80 },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Tech Corp", "maxLength": 80 },
+    { "key": "githubUrl", "label": "GitHub", "type": "url", "required": true, "placeholder": "https://github.com/alexrivera" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "alex@techcorp.com" },
+    { "key": "social_github", "label": "GitHub", "type": "social" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "460" },
+    "children": [{
+      "type": "row",
+      "children": [
+        {
+          "type": "column",
+          "attrs": { "width": "82", "style": "padding-right:12px;", "valign": "top" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 68, "height": 68, "alt": "Profile photo" } }]
+        },
+        {
+          "type": "column",
+          "attrs": { "valign": "top" },
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+            { "type": "text", "attrs": { "fieldKey": "jobTitle", "separator": " · ", "nextFieldKey": "company", "style": "font-size:13px;color:{styles.secondaryColor};font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+            { "type": "divider" },
+            { "type": "text", "attrs": { "fieldKey": "githubUrl", "href": "{githubUrl}", "tag": "strong", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;padding-top:4px;" } },
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+            { "type": "social" }
+          ]
+        }
+      ]
+    }]
+  },
+  "styles": {
+    "primaryColor": "#111827",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "'Courier New', Courier, monospace",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#e5e7eb",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

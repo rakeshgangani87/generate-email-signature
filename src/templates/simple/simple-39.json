@@ -1,0 +1,81 @@
+{
+  "id": "simple-39",
+  "name": "Company Bold Top",
+  "category": "corporate",
+  "level": "simple",
+  "audience": ["corporate", "individual"],
+  "tags": ["corporate", "bold", "company-first"],
+  "fields": [
+    { "key": "company", "label": "Company Name", "type": "text", "required": true, "placeholder": "Apex Solutions Inc.", "maxLength": 80 },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Jordan Blake", "maxLength": 60 },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Account Executive", "maxLength": 80 },
+    { "key": "phone", "label": "Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "jordan@apexsolutions.com" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://apexsolutions.com" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "460" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:6px;border-bottom:3px solid {styles.primaryColor};" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "company", "tag": "strong", "style": "font-size:22px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;letter-spacing:-0.5px;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-top:8px;padding-bottom:3px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "fullName", "tag": "strong", "style": "font-size:14px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:8px;" },
+          "children": [{
+            "type": "text",
+            "attrs": { "fieldKey": "jobTitle", "style": "font-size:12px;color:{styles.secondaryColor};font-family:{styles.fontFamily};" }
+          }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "children": [
+            { "type": "text", "attrs": { "fieldKey": "phone", "href": "tel:{phone}", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" } },
+            { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "prefix": " · ", "style": "font-size:12px;color:#333333;font-family:{styles.fontFamily};" } },
+            { "type": "text", "attrs": { "fieldKey": "website", "href": "{website}", "prefix": " · ", "style": "font-size:12px;color:{styles.primaryColor};font-family:{styles.fontFamily};" } }
+          ]
+        }]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1d4ed8",
+    "secondaryColor": "#64748b",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bfdbfe",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "spacing"]
+  }
+}

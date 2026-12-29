@@ -1,0 +1,82 @@
+{
+  "id": "advanced-13",
+  "name": "Real Estate Luxury",
+  "category": "real-estate",
+  "level": "advanced",
+  "audience": ["real-estate", "individual"],
+  "tags": ["real-estate", "luxury", "agent", "listing"],
+  "fields": [
+    {"key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Victoria Stone"},
+    {"key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Luxury Property Specialist"},
+    {"key": "company", "label": "Brokerage", "type": "text", "placeholder": "Stone & Associates Realty"},
+    {"key": "licenseNumber", "label": "License #", "type": "text", "placeholder": "DRE #01987654"},
+    {"key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "victoria@stoneassociates.com"},
+    {"key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000"},
+    {"key": "photo", "label": "Headshot", "type": "image", "accept": ["image/*"]},
+    {"key": "ctaUrl", "label": "Current Listings URL", "type": "url", "placeholder": "https://stoneassociates.com/listings"},
+    {"key": "social_linkedin", "label": "LinkedIn", "type": "social"},
+    {"key": "social_instagram", "label": "Instagram", "type": "social"},
+    {"key": "bannerImage", "label": "Featured Property Banner", "type": "image", "accept": ["image/*"]},
+    {"key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://stoneassociates.com/featured"},
+    {"key": "disclaimer", "label": "Disclaimer", "type": "textarea", "placeholder": "Information deemed reliable but not guaranteed. Subject to change without notice."}
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": {"width": "100%"},
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": {"width": "95", "valign": "top", "style": "padding-right:16px;"},
+            "children": [
+              {"type": "image", "attrs": {"fieldKey": "photo", "width": 86, "height": 86, "alt": "Photo", "style": "border-radius:4px;"}}
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": {"valign": "top"},
+            "children": [
+              {"type": "text", "attrs": {"fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:17px;font-weight:bold;color:#1a1a1a;margin:0 0 2px 0;letter-spacing:-0.3px;"}},
+              {"type": "text", "attrs": {"fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};text-transform:uppercase;letter-spacing:1.5px;margin:0 0 1px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0 0 1px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "licenseNumber", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:10px;color:#888888;margin:0 0 6px 0;"}},
+              {"type": "text", "attrs": {"fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 2px 0;", "href": "mailto:{email}"}},
+              {"type": "text", "attrs": {"fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#444444;margin:0 0 6px 0;"}},
+              {"type": "social", "attrs": {"iconSize": 18, "iconSpacing": 5, "paddingTop": 2}},
+              {"type": "button", "attrs": {"fieldKey": "ctaUrl", "label": "View Listings", "bg": "{styles.primaryColor}", "color": "#ffffff", "paddingV": 7, "paddingH": 16, "marginTop": 8}}
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              {"type": "banner", "attrs": {"fieldKey": "bannerImage", "width": 540, "height": 100, "linkFieldKey": "bannerUrl", "marginTop": 12}},
+              {"type": "disclaimer", "attrs": {"fieldKey": "disclaimer", "fontSize": 9, "color": "#aaaaaa", "marginTop": 10}}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#92400e",
+    "secondaryColor": "#78350f",
+    "fontFamily": "'Trebuchet MS', Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#fde68a",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": {"userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape", "backgroundColor"]}
+}

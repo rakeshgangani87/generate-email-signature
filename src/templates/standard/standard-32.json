@@ -1,0 +1,72 @@
+{
+  "id": "standard-32",
+  "name": "Medical Office",
+  "category": "healthcare",
+  "level": "standard",
+  "audience": ["healthcare", "individual"],
+  "tags": ["medical", "doctor", "healthcare", "photo", "logo"],
+  "fields": [
+    { "key": "logo", "label": "Practice Logo", "type": "image", "accept": ["logo"] },
+    { "key": "photo", "label": "Doctor Photo", "type": "image", "accept": ["photo"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "James Chen", "maxLength": 60 },
+    { "key": "specialty", "label": "Specialty", "type": "text", "placeholder": "Internal Medicine", "maxLength": 80 },
+    { "key": "company", "label": "Practice / Clinic", "type": "text", "placeholder": "City Medical Group", "maxLength": 80 },
+    { "key": "officePhone", "label": "Office Phone", "type": "phone", "required": true, "placeholder": "+1 555 000 0000" },
+    { "key": "fax", "label": "Fax", "type": "phone", "placeholder": "+1 555 000 0001" },
+    { "key": "email", "label": "Email", "type": "email", "required": true, "placeholder": "dr.chen@citymedical.com" },
+    { "key": "npiNumber", "label": "NPI Number", "type": "text", "placeholder": "NPI: 1234567890", "maxLength": 20 }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "520" },
+    "children": [
+      {
+        "type": "row",
+        "children": [{
+          "type": "column",
+          "attrs": { "style": "padding-bottom:10px;" },
+          "children": [{ "type": "image", "attrs": { "fieldKey": "logo", "width": 200, "height": 48, "alt": "Practice Logo", "style": "display:block;" } }]
+        }]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "width": "84", "style": "padding-right:14px;", "valign": "top" },
+            "children": [{ "type": "image", "attrs": { "fieldKey": "photo", "width": 70, "height": 70, "alt": "Doctor photo" } }]
+          },
+          {
+            "type": "column",
+            "attrs": { "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "strong", "prefix": "Dr. ", "style": "font-size:15px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "specialty", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "style": "font-size:12px;color:#9ca3af;font-family:{styles.fontFamily};display:block;padding-bottom:6px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "href": "tel:{officePhone}", "tag": "strong", "style": "font-size:13px;color:{styles.primaryColor};font-family:{styles.fontFamily};font-weight:bold;" } },
+              { "type": "text", "attrs": { "fieldKey": "fax", "prefix": " Fax: ", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};" } },
+              { "type": "text", "attrs": { "fieldKey": "email", "href": "mailto:{email}", "style": "font-size:12px;color:#374151;font-family:{styles.fontFamily};display:block;" } },
+              { "type": "text", "attrs": { "fieldKey": "npiNumber", "prefix": "NPI: ", "style": "font-size:11px;color:#9ca3af;font-family:{styles.fontFamily};" } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#0369a1",
+    "secondaryColor": "#6b7280",
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#bae6fd",
+    "dividerStyle": "solid",
+    "photoShape": "circle",
+    "iconStyle": "color",
+    "spacing": 8
+  },
+  "settings": {
+    "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "dividerColor", "dividerStyle", "photoShape", "iconStyle", "spacing"]
+  }
+}

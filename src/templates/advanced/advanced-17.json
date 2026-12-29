@@ -1,0 +1,96 @@
+{
+  "id": "advanced-17",
+  "name": "Engineering Firm Portfolio",
+  "category": "engineering",
+  "level": "advanced",
+  "audience": ["corporate", "agency", "individual"],
+  "tags": ["engineering", "firm", "portfolio", "technical", "construction"],
+  "fields": [
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Robert Nguyen, P.E." },
+    { "key": "credentials", "label": "Credentials", "type": "text", "placeholder": "P.E., PMP, LEED AP" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Principal Engineer" },
+    { "key": "company", "label": "Firm", "type": "text", "placeholder": "Apex Engineering Group" },
+    { "key": "department", "label": "Division", "type": "text", "placeholder": "Structural & Civil" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "rnguyen@apexeng.com" },
+    { "key": "phone", "label": "Direct", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "officePhone", "label": "Main Office", "type": "phone", "placeholder": "+1 555 111 0000" },
+    { "key": "website", "label": "Firm Website", "type": "url", "placeholder": "https://apexeng.com" },
+    { "key": "ctaUrl", "label": "Project Portfolio URL", "type": "url", "placeholder": "https://apexeng.com/projects" },
+    { "key": "bannerImage", "label": "Project Banner", "type": "image", "accept": ["image/jpeg", "image/png", "image/webp"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url", "placeholder": "https://apexeng.com/featured" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "placeholder": "This communication is intended solely for the named recipient. Professional opinions expressed herein are subject to project-specific conditions." },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_youtube", "label": "YouTube", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "marginRight": 0 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:14px;border-right:4px solid {styles.primaryColor};", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:14px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:{styles.secondaryColor};font-weight:bold;letter-spacing:0.5px;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "department", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-style:italic;color:#777777;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;font-weight:bold;color:#333333;margin:0;" } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:14px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "officePhone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:#555555;margin:0 0 3px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:{styles.fontSize}px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Portfolio", "bg": "#1b4f72", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 8 } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 8 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 80, "linkFieldKey": "bannerUrl", "marginTop": 12 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#1b4f72",
+    "secondaryColor": "#f39c12",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.4,
+    "dividerColor": "#aed6f1",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

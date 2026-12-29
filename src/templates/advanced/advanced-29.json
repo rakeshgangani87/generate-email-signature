@@ -1,0 +1,87 @@
+{
+  "id": "advanced-29",
+  "name": "Architecture Firm Portfolio",
+  "category": "architecture",
+  "level": "advanced",
+  "audience": ["corporate", "individual", "agency"],
+  "tags": ["architecture", "design", "portfolio", "firm", "creative"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Nora Ashworth" },
+    { "key": "jobTitle", "label": "Title", "type": "text", "placeholder": "Principal Architect" },
+    { "key": "company", "label": "Firm", "type": "text", "placeholder": "Ashworth & Partners" },
+    { "key": "credentials", "label": "Credentials / License", "type": "text", "placeholder": "AIA, LEED AP" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "nora@ashworthpartners.com" },
+    { "key": "phone", "label": "Phone", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://ashworthpartners.com" },
+    { "key": "photo", "label": "Portrait", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Portfolio URL", "type": "url", "placeholder": "https://ashworthpartners.com/portfolio" },
+    { "key": "bannerImage", "label": "Project Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Featured Project URL", "type": "url", "placeholder": "https://ashworthpartners.com/projects/latest" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_instagram", "label": "Instagram", "type": "social" },
+    { "key": "social_pinterest", "label": "Pinterest", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "default": "This communication and any attachments are for the exclusive use of the addressee and may contain proprietary or privileged information." }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:16px;border-right:2px solid {styles.primaryColor};", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Portrait" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 10 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:16px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:17px;font-weight:300;color:{styles.primaryColor};margin:0 0 1px 0;letter-spacing:2px;text-transform:uppercase;" } },
+              { "type": "text", "attrs": { "fieldKey": "credentials", "tag": "span", "style": "font-family:{styles.fontFamily};font-size:10px;color:{styles.secondaryColor};text-transform:uppercase;letter-spacing:1px;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:4px 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;font-weight:bold;color:#333333;margin:0 0 10px 0;text-transform:uppercase;letter-spacing:1px;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:6px 0 2px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#555555;margin:0 0 2px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "website", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.primaryColor};margin:0;", "href": "https:" } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Portfolio", "bg": "#2c2c2c", "color": "#ffffff", "paddingV": 8, "paddingH": 16, "marginTop": 10 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 100, "linkFieldKey": "bannerUrl", "marginTop": 12 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#2c2c2c",
+    "secondaryColor": "#8d6e63",
+    "fontFamily": "Helvetica Neue, Helvetica, Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "square",
+    "iconStyle": "mono",
+    "spacing": 12,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "advanced-31",
+  "name": "International Trade",
+  "category": "trade",
+  "level": "advanced",
+  "audience": ["corporate", "individual"],
+  "tags": ["international", "trade", "import-export", "global", "multilingual"],
+  "fields": [
+    { "key": "fullName", "label": "Full Name", "type": "text", "required": true, "placeholder": "Wei Liang / 梁威" },
+    { "key": "jobTitle", "label": "Job Title", "type": "text", "placeholder": "Director of International Trade" },
+    { "key": "company", "label": "Company", "type": "text", "placeholder": "Pacific Bridge Trade Co." },
+    { "key": "region", "label": "Region / Office", "type": "text", "placeholder": "Asia-Pacific Operations" },
+    { "key": "email", "label": "Email", "type": "email", "placeholder": "w.liang@pacificbridge.com" },
+    { "key": "emailAlt", "label": "Alt Email (CN/JP)", "type": "email", "placeholder": "wliang@pacificbridge.cn" },
+    { "key": "phone", "label": "Mobile", "type": "phone", "placeholder": "+1 555 000 0000" },
+    { "key": "phoneIntl", "label": "International Line", "type": "phone", "placeholder": "+86 10 5500 0000" },
+    { "key": "website", "label": "Website", "type": "url", "placeholder": "https://pacificbridge.com" },
+    { "key": "photo", "label": "Photo", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "ctaUrl", "label": "Product Catalog URL", "type": "url", "placeholder": "https://pacificbridge.com/catalog" },
+    { "key": "bannerImage", "label": "Trade Banner", "type": "image", "accept": ["image/jpeg", "image/png"] },
+    { "key": "bannerUrl", "label": "Banner Link", "type": "url" },
+    { "key": "social_linkedin", "label": "LinkedIn", "type": "social" },
+    { "key": "social_twitter", "label": "Twitter/X", "type": "social" },
+    { "key": "social_whatsapp", "label": "WhatsApp", "type": "social" },
+    { "key": "social_facebook", "label": "Facebook", "type": "social" },
+    { "key": "disclaimer", "label": "Disclaimer", "type": "textarea", "default": "This email and any attachments are confidential. All trade transactions are subject to applicable international laws and regulations. 本邮件及附件保密，所有贸易交易受适用国际法律法规约束。" }
+  ],
+  "layout": {
+    "type": "table",
+    "attrs": { "width": "100%" },
+    "children": [
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "attrs": { "style": "padding-right:16px;border-right:3px solid {styles.primaryColor};", "valign": "top" },
+            "children": [
+              { "type": "image", "attrs": { "fieldKey": "photo", "width": 80, "height": 80, "alt": "Photo" } },
+              { "type": "social", "attrs": { "iconSize": 18, "iconSpacing": 5, "paddingTop": 10 } }
+            ]
+          },
+          {
+            "type": "column",
+            "attrs": { "style": "padding-left:16px;", "valign": "top" },
+            "children": [
+              { "type": "text", "attrs": { "fieldKey": "fullName", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:16px;font-weight:bold;color:{styles.primaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "jobTitle", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:{styles.secondaryColor};margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "company", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;font-weight:bold;color:#333333;margin:0 0 1px 0;" } },
+              { "type": "text", "attrs": { "fieldKey": "region", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#777777;margin:0 0 8px 0;" } },
+              { "type": "divider" },
+              { "type": "text", "attrs": { "fieldKey": "email", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:5px 0 1px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "emailAlt", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:11px;color:#666666;margin:0 0 4px 0;", "href": "mailto:" } },
+              { "type": "text", "attrs": { "fieldKey": "phone", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:0 0 1px 0;", "prefix": "M: " } },
+              { "type": "text", "attrs": { "fieldKey": "phoneIntl", "tag": "p", "style": "font-family:{styles.fontFamily};font-size:12px;color:#333333;margin:0;", "prefix": "Intl: " } },
+              { "type": "button", "attrs": { "fieldKey": "ctaUrl", "label": "View Product Catalog", "bg": "#b71c1c", "color": "#ffffff", "paddingV": 7, "paddingH": 14, "marginTop": 10 } }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "column",
+            "children": [
+              { "type": "banner", "attrs": { "fieldKey": "bannerImage", "width": 540, "height": 70, "linkFieldKey": "bannerUrl", "marginTop": 12 } },
+              { "type": "disclaimer", "attrs": { "fieldKey": "disclaimer", "fontSize": 10, "color": "#888888", "marginTop": 12 } }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "primaryColor": "#b71c1c",
+    "secondaryColor": "#1565c0",
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": 13,
+    "lineHeight": 1.5,
+    "dividerColor": "#dddddd",
+    "dividerStyle": "solid",
+    "photoShape": "rounded",
+    "iconStyle": "color",
+    "spacing": 10,
+    "backgroundColor": "",
+    "backgroundImageUrl": ""
+  },
+  "settings": { "userCanChange": ["primaryColor", "secondaryColor", "fontFamily", "fontSize", "iconStyle", "photoShape"] }
+}
