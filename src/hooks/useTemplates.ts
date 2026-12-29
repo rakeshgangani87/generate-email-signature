@@ -15,16 +15,17 @@ export function useTemplates(): UseTemplatesReturn {
 
   useEffect(() => {
     const load = async () => {
+      const results = await Promise.allSettled(
+        Object.values(templateModules).map(importFn =>
+          (importFn as () => Promise<{ default: unknown }>)()
+        )
+      )
       const loaded: Template[] = []
-      for (const [, importFn] of Object.entries(templateModules)) {
-        try {
-          const mod = await (importFn as () => Promise<{ default: unknown }>)()
-          const parsed = TemplateSchema.safeParse(mod.default)
-          if (parsed.success) loaded.push(parsed.data)
-          else console.warn('Invalid template:', parsed.error.issues)
-        } catch (e) {
-          console.error('Failed to load template:', e)
-        }
+      for (const result of results) {
+        if (result.status === 'rejected') { console.error('Failed to load template:', result.reason); continue }
+        const parsed = TemplateSchema.safeParse(result.value.default)
+        if (parsed.success) loaded.push(parsed.data)
+        else console.warn('Invalid template:', parsed.error.issues)
       }
       setTemplates(loaded)
       setLoading(false)
