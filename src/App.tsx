@@ -467,12 +467,12 @@ export default function App() {
             <div className="w-8 h-1 rounded-full bg-gray-200 group-hover:bg-indigo-400 transition-colors" />
           </div>
           {/* Toolbar row */}
-          <div className="flex-shrink-0 flex items-center gap-3 px-5 py-2 border-y border-gray-100">
-            <span className="text-xs font-bold text-gray-500 uppercase tracking-widest">Preview</span>
+          <div className="flex-shrink-0 flex items-center gap-2 px-3 py-2 border-y border-gray-100">
+            <span className="text-xs font-bold text-gray-500 uppercase tracking-widest hidden lg:block">Preview</span>
 
             {renderResult && (
               <>
-                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full whitespace-nowrap ${
                   charState === 'over' ? 'bg-red-100 text-red-600' :
                   charState === 'warn' ? 'bg-amber-100 text-amber-700' :
                                         'bg-gray-100 text-gray-400'
@@ -480,10 +480,10 @@ export default function App() {
                   {charCount.toLocaleString()} ch{charState === 'warn' ? ' ⚠' : charState === 'over' ? ' ✕' : ''}
                 </span>
 
-                <div className="ml-auto flex items-center gap-2">
+                <div className="ml-auto flex items-center gap-1.5">
                   <button
                     onClick={handleCopySig}
-                    className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
+                    className={`whitespace-nowrap px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
                       copied === 'sig'
                         ? 'bg-emerald-500 text-white'
                         : 'bg-indigo-600 hover:bg-indigo-700 text-white'
