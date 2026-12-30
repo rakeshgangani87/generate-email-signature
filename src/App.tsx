@@ -96,7 +96,7 @@ export default function App() {
   const [search, setSearch]           = useState('')
   const [copied, setCopied]           = useState<'sig' | 'html' | null>(null)
   const [leftTab, setLeftTab]         = useState<'fields' | 'style'>('fields')
-  const [mobileTab, setMobileTab]     = useState<'left' | 'right'>('right')
+  const [mobileTab, setMobileTab]     = useState<'templates' | 'edit' | 'preview'>('templates')
   const [previewHeight, setPreviewHeight] = useState(320)
   const [showSource, setShowSource]   = useState(false)
   const dragStartY   = useRef<number>(0)
@@ -161,7 +161,7 @@ export default function App() {
 
   const handleSelect = useCallback((id: string) => {
     setSelectedTemplate(id)
-    setMobileTab('left')
+    setMobileTab('edit')
     const t = templates.find(t => t.id === id)
     if (t) trackTemplateSelect({ id: t.id, name: t.name, level: t.level, category: t.category })
   }, [setSelectedTemplate, templates])
@@ -200,7 +200,7 @@ export default function App() {
       ══════════════════════════════════════════════ */}
       <div className={`flex flex-col bg-white border-r border-gray-200 flex-shrink-0
         w-full md:w-[30%] md:min-w-[300px] md:max-w-[400px]
-        ${mobileTab !== 'left' ? 'hidden md:flex' : 'flex'}`}>
+        ${mobileTab !== 'edit' ? 'hidden md:flex' : 'flex'}`}>
 
         {/* ── Gradient header ─────────────────────── */}
         <div className="flex-shrink-0 px-5 py-4 bg-gradient-to-br from-indigo-600 to-violet-600">
@@ -246,7 +246,7 @@ export default function App() {
               <p className="text-[10px] text-indigo-400 capitalize">{selectedTemplate.level} · {selectedTemplate.category}</p>
             </div>
             <button
-              onClick={() => setMobileTab('right')}
+              onClick={() => setMobileTab('templates')}
               className="md:hidden text-xs text-indigo-500 hover:text-indigo-700 font-semibold"
             >
               Change ›
@@ -255,9 +255,9 @@ export default function App() {
         )}
 
         {/* ── Scrollable content ──────────────────── */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto pb-16 md:pb-0">
           {!selectedTemplate ? (
-            <EmptyState onBrowse={() => setMobileTab('right')} />
+            <EmptyState onBrowse={() => setMobileTab('templates')} />
           ) : leftTab === 'fields' ? (
             <FieldsPanel
               template={selectedTemplate}
@@ -282,27 +282,27 @@ export default function App() {
           RIGHT PANEL  —  70%
       ══════════════════════════════════════════════ */}
       <div className={`flex flex-col flex-1 min-w-0
-        ${mobileTab !== 'right' ? 'hidden md:flex' : 'flex'}`}>
+        ${mobileTab !== 'templates' ? 'hidden md:flex' : 'flex'}`}>
 
         {/* ── Filter bar ──────────────────────────── */}
-        <div className="flex-shrink-0 bg-white border-b border-gray-200 shadow-sm px-5 py-3">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {/* Search */}
-            <div className="relative">
+        <div className="flex-shrink-0 bg-white border-b border-gray-200 shadow-sm px-4 py-3 space-y-2">
+          {/* Row 1: search + desktop chips + links */}
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1 md:flex-none">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm select-none">⌕</span>
               <input
                 type="text"
                 value={search}
                 onChange={e => { setSearch(e.target.value); if (e.target.value) trackSearch(e.target.value) }}
                 placeholder="Search templates…"
-                className="pl-8 pr-3 py-2 w-48 text-sm border border-gray-200 rounded-xl bg-gray-50
+                className="pl-8 pr-3 py-2 w-full md:w-48 text-sm border border-gray-200 rounded-xl bg-gray-50
                            focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent
                            transition placeholder-gray-300"
               />
             </div>
 
-            {/* Level chips */}
-            <div className="flex items-center gap-1.5 flex-wrap">
+            {/* Level chips — desktop inline */}
+            <div className="hidden md:flex items-center gap-1.5">
               {LEVEL_FILTERS.map(f => (
                 <button
                   key={f.value}
@@ -316,8 +316,8 @@ export default function App() {
               ))}
             </div>
 
-            {/* Count + install guide link */}
-            <div className="ml-auto flex items-center gap-3 flex-shrink-0">
+            {/* Count + links — desktop */}
+            <div className="hidden md:flex ml-auto items-center gap-3 flex-shrink-0">
               <span className="text-xs text-gray-400">
                 {loading ? 'Loading…' : `${filtered.length} template${filtered.length !== 1 ? 's' : ''}`}
               </span>
@@ -326,7 +326,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={trackHowToInstall}
-                className="hidden sm:flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors"
+                className="flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors"
                 title="How to add your signature to Gmail, Outlook, Apple Mail and more"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -337,7 +337,7 @@ export default function App() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={trackViewOnGithub}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-colors"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-semibold text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-colors"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" className="text-gray-700" aria-hidden="true">
                   <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
@@ -348,19 +348,27 @@ export default function App() {
             </div>
           </div>
 
-          {/* Mobile back button */}
-          {selectedTemplate && (
-            <button
-              onClick={() => setMobileTab('left')}
-              className="md:hidden mt-2 text-xs text-indigo-600 font-semibold"
-            >
-              ← Back to editing
-            </button>
-          )}
+          {/* Row 2: level chips (mobile) + count */}
+          <div className="flex md:hidden items-center gap-1.5 overflow-x-auto">
+            {LEVEL_FILTERS.map(f => (
+              <button
+                key={f.value}
+                onClick={() => { setLevelFilter(f.value); trackLevelFilter(f.value) }}
+                className={`flex-shrink-0 px-3 py-1.5 text-xs font-semibold rounded-full transition-all ${
+                  levelFilter === f.value ? f.active : f.inactive
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+            <span className="ml-auto pl-2 flex-shrink-0 text-xs text-gray-400">
+              {loading ? 'Loading…' : `${filtered.length}`}
+            </span>
+          </div>
         </div>
 
         {/* ── Template grid ───────────────────────── */}
-        <div className="flex-1 overflow-y-auto px-5 py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4 pb-20 md:pb-5 md:px-5 md:py-5">
           {loading ? (
             <LoadingSkeleton />
           ) : filtered.length === 0 ? (
@@ -381,8 +389,8 @@ export default function App() {
           )}
         </div>
 
-        {/* ── Live preview — pinned bottom ────────── */}
-        <div className="flex-shrink-0 flex flex-col bg-white" style={{ height: previewHeight }}>
+        {/* ── Live preview — desktop only ─────────── */}
+        <div className="hidden md:flex flex-shrink-0 flex-col bg-white" style={{ height: previewHeight }}>
           {/* ── Drag handle ── */}
           <div
             onMouseDown={onDragStart}
@@ -512,6 +520,175 @@ export default function App() {
           </div>
         </div>
       </div>
+      {/* ══════════════════════════════════════════════
+          MOBILE PREVIEW PANEL  —  shown on 'preview' tab
+      ══════════════════════════════════════════════ */}
+      <div className={`md:hidden flex-col flex-1 min-w-0 bg-gray-50
+        ${mobileTab !== 'preview' ? 'hidden' : 'flex'}`}>
+
+        {/* Header */}
+        <div className="flex-shrink-0 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-gray-800">Preview</p>
+            {selectedTemplate && (
+              <p className="text-xs text-gray-400 truncate">{selectedTemplate.name}</p>
+            )}
+          </div>
+          {renderResult && (
+            <button
+              onClick={() => {
+                setShowSource(s => {
+                  const next = !s
+                  if (selectedTemplate) next ? trackViewSource(selectedTemplate.id) : trackViewPreview(selectedTemplate.id)
+                  return next
+                })
+              }}
+              className={`flex-shrink-0 ml-3 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
+                showSource
+                  ? 'border-indigo-400 text-indigo-600 bg-indigo-50'
+                  : 'border-gray-200 text-gray-500 bg-white'
+              }`}
+            >
+              {showSource ? 'Preview' : 'Source'}
+            </button>
+          )}
+        </div>
+
+        {/* Signature view */}
+        <div className="flex-1 overflow-auto p-4">
+          {renderResult ? (
+            showSource ? (
+              <div className="bg-gray-900 rounded-xl overflow-auto">
+                <pre className="p-4 text-xs leading-relaxed font-mono text-gray-100 whitespace-pre-wrap break-all select-all">
+                  <HighlightedHtml html={renderResult.html} />
+                </pre>
+              </div>
+            ) : (
+              <div className="bg-white rounded-xl border border-gray-200 overflow-auto p-4">
+                <div dangerouslySetInnerHTML={{ __html: renderResult.html }} />
+              </div>
+            )
+          ) : (
+            <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
+              <div className="w-14 h-14 bg-gray-100 rounded-2xl flex items-center justify-center">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-gray-500">No preview yet</p>
+                <p className="text-xs text-gray-400 mt-1">Select a template first</p>
+              </div>
+              <button
+                onClick={() => setMobileTab('templates')}
+                className="px-5 py-2.5 bg-indigo-600 text-white text-sm font-bold rounded-xl"
+              >
+                Browse Templates
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* CTA buttons */}
+        {renderResult && (
+          <div className="flex-shrink-0 p-4 bg-white border-t border-gray-200 space-y-2 pb-20">
+            <button
+              onClick={handleCopySig}
+              className={`w-full py-3.5 text-sm font-bold rounded-xl transition-all ${
+                copied === 'sig'
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-indigo-600 active:bg-indigo-700 text-white'
+              }`}
+            >
+              {copied === 'sig' ? '✓ Copied!' : 'Copy Signature'}
+            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={handleCopyHtml}
+                className={`flex-1 py-3 text-sm font-bold rounded-xl border transition-all ${
+                  copied === 'html'
+                    ? 'border-emerald-400 text-emerald-600 bg-emerald-50'
+                    : 'border-gray-200 text-gray-700 bg-gray-50 active:bg-gray-100'
+                }`}
+              >
+                {copied === 'html' ? '✓ Copied' : 'Copy HTML'}
+              </button>
+              <button
+                onClick={() => {
+                  if (renderResult && selectedTemplate) {
+                    downloadHtml(renderResult.html, selectedTemplate.name)
+                    trackDownload(selectedTemplate.id, selectedTemplate.name)
+                  }
+                }}
+                className="flex-1 py-3 text-sm font-bold rounded-xl border border-gray-200 text-gray-700 bg-gray-50 active:bg-gray-100"
+              >
+                Download
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ══════════════════════════════════════════════
+          MOBILE BOTTOM NAV
+      ══════════════════════════════════════════════ */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 flex">
+        {([
+          {
+            tab: 'templates' as const,
+            label: 'Templates',
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            ),
+            disabled: false,
+          },
+          {
+            tab: 'edit' as const,
+            label: 'Edit',
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            ),
+            disabled: !selectedTemplate,
+          },
+          {
+            tab: 'preview' as const,
+            label: 'Preview',
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            ),
+            disabled: !selectedTemplate,
+          },
+        ] as const).map(({ tab, label, icon, disabled }) => (
+          <button
+            key={tab}
+            onClick={() => { if (!disabled) setMobileTab(tab) }}
+            className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-semibold transition-colors ${
+              mobileTab === tab
+                ? 'text-indigo-600'
+                : disabled
+                ? 'text-gray-300 cursor-default'
+                : 'text-gray-400 active:text-gray-600'
+            }`}
+          >
+            {icon}
+            {label}
+            {tab === 'preview' && renderResult && mobileTab !== 'preview' && (
+              <span className="absolute top-2 right-[calc(50%-14px)] w-1.5 h-1.5 rounded-full bg-indigo-500" />
+            )}
+          </button>
+        ))}
+      </nav>
+
     </div>
   )
 }
