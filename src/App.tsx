@@ -315,6 +315,20 @@ export default function App() {
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
               </a>
+              {/* Website */}
+              <a
+                href="https://rakeshgangani87.github.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="rakeshgangani87.github.io"
+                className="text-gray-400 hover:text-indigo-600 transition-colors"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </a>
               {/* GitHub */}
               <a
                 href="https://github.com/rakeshgangani87"
