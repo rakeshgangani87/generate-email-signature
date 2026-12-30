@@ -1,0 +1,47 @@
+# Cursor Rules — Email Signature Generator
+
+## Stack
+React 19 · TypeScript 7 · Tailwind CSS 3 · Zustand 5 · Zod 4 · Vite 8 · Netlify
+
+## Code style
+- No comments unless the WHY is non-obvious. Names document the WHAT.
+- Tailwind utility classes only. No CSS modules or styled-components.
+- Inline styles only in generated email HTML (no classes — email clients strip them).
+- All user input → `escapeHtml()` before HTML output. All URLs → `sanitizeUrl()`.
+- Keep sub-components in App.tsx unless they grow beyond ~100 lines.
+- Prefer editing existing files. No new abstraction layers without a clear reason.
+
+## Template JSON rules
+- Files go in `src/templates/<level>/<level>-<number>.json`
+- Supported block types: `table | row | column | text | image | divider | social | button | banner | disclaimer`
+- Use interpolation tokens in attrs: `{styles.primaryColor}`, `{fieldKey}`, `{styles.fontFamily}`
+- All styles must be email-safe inline CSS (no flexbox, no grid, no CSS variables)
+- Validate against `src/lib/schema.ts` TemplateSchema
+
+## State
+- Zustand store (`src/store/useStore.ts`) persisted to localStorage key `email-sig-store`
+- Never mutate store state directly — always use the setter functions
+
+## Analytics
+- All events via `src/lib/analytics.ts` helpers → push to `window.dataLayer` (GTM-5VNWSJC2)
+- Add a typed export function in analytics.ts, call it at the interaction site in App.tsx
+
+## File structure
+```
+src/
+  App.tsx              ← entire UI
+  renderer/            ← renderSignature.ts (JSON → HTML string)
+  store/               ← useStore.ts (Zustand)
+  lib/                 ← schema, escapeHtml, sanitizeUrl, analytics, highlightHtml
+  hooks/               ← useTemplates (loads + validates all template JSONs)
+  templates/           ← simple/ standard/ professional/ advanced/
+public/                ← backgrounds/ SVGs, how-to-install.html
+netlify/functions/     ← upload-image.ts (Netlify Blobs image upload)
+```
+
+## Do not
+- Add flexbox/grid/CSS variables to rendered signature HTML
+- Store secrets in frontend code (there are none — keep it that way)
+- Skip `escapeHtml()` or `sanitizeUrl()` on any user-provided value
+- Create CSS files for components — use Tailwind classes inline
+- Use `any` types — use `unknown` and narrow properly
