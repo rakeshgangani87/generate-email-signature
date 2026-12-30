@@ -193,13 +193,72 @@ export default function App() {
   const charState = charCount > 10000 ? 'over' : charCount > 8000 ? 'warn' : 'ok'
 
   return (
-    <div className="flex h-screen bg-slate-100 overflow-hidden" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
+    <div className="flex flex-col md:flex-row h-screen bg-slate-100 overflow-hidden" style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
+
+      {/* ══════════════════════════════════════════════
+          MOBILE TOP NAV
+      ══════════════════════════════════════════════ */}
+      <nav className="md:hidden flex-shrink-0 bg-white border-b border-gray-200 flex">
+        {([
+          {
+            tab: 'templates' as const,
+            label: 'Templates',
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            ),
+            disabled: false,
+          },
+          {
+            tab: 'edit' as const,
+            label: 'Edit',
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            ),
+            disabled: !selectedTemplate,
+          },
+          {
+            tab: 'preview' as const,
+            label: 'Preview',
+            icon: (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            ),
+            disabled: !selectedTemplate,
+          },
+        ] as const).map(({ tab, label, icon, disabled }) => (
+          <button
+            key={tab}
+            onClick={() => { if (!disabled) setMobileTab(tab) }}
+            className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-semibold transition-colors ${
+              mobileTab === tab
+                ? 'text-indigo-600'
+                : disabled
+                ? 'text-gray-300 cursor-default'
+                : 'text-gray-400 active:text-gray-600'
+            }`}
+          >
+            {icon}
+            {label}
+            {tab === 'preview' && renderResult && mobileTab !== 'preview' && (
+              <span className="absolute top-2 right-[calc(50%-14px)] w-1.5 h-1.5 rounded-full bg-indigo-500" />
+            )}
+          </button>
+        ))}
+      </nav>
 
       {/* ══════════════════════════════════════════════
           LEFT PANEL  —  30%
       ══════════════════════════════════════════════ */}
-      <div className={`flex flex-col bg-white border-r border-gray-200 flex-shrink-0
-        w-full md:w-[30%] md:min-w-[300px] md:max-w-[400px]
+      <div className={`flex flex-col bg-white border-r border-gray-200
+        flex-1 min-h-0 w-full md:flex-none md:flex-shrink-0 md:w-[30%] md:min-w-[300px] md:max-w-[400px]
         ${mobileTab !== 'edit' ? 'hidden md:flex' : 'flex'}`}>
 
         {/* ── Gradient header ─────────────────────── */}
@@ -277,8 +336,8 @@ export default function App() {
           )}
         </div>
 
-        {/* ── Footer — desktop only ───────────────── */}
-        <div className="hidden md:block flex-shrink-0 px-5 py-3 border-t border-gray-100 bg-white">
+        {/* ── Footer ──────────────────────────────── */}
+        <div className="flex-shrink-0 px-5 py-3 border-t border-gray-100 bg-white">
           <div className="flex items-center justify-between">
             <span className="text-[11px] text-gray-400 leading-tight">
               Built by{' '}
@@ -349,7 +408,7 @@ export default function App() {
       {/* ══════════════════════════════════════════════
           RIGHT PANEL  —  70%
       ══════════════════════════════════════════════ */}
-      <div className={`flex flex-col flex-1 min-w-0
+      <div className={`flex flex-col flex-1 min-w-0 min-h-0
         ${mobileTab !== 'templates' ? 'hidden md:flex' : 'flex'}`}>
 
         {/* ── Filter bar ──────────────────────────── */}
@@ -436,7 +495,7 @@ export default function App() {
         </div>
 
         {/* ── Template grid ───────────────────────── */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 pb-20 md:pb-5 md:px-5 md:py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4 md:px-5 md:py-5">
           {loading ? (
             <LoadingSkeleton />
           ) : filtered.length === 0 ? (
@@ -587,11 +646,37 @@ export default function App() {
             )}
           </div>
         </div>
+
+        {/* ── Footer — mobile only ─────────────────── */}
+        <div className="md:hidden flex-shrink-0 px-5 py-3 border-t border-gray-100 bg-white">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] text-gray-400 leading-tight">
+              Built by{' '}
+              <a href="https://linkedin.com/in/rakeshgangani" target="_blank" rel="noopener noreferrer" className="font-semibold text-gray-600 hover:text-indigo-600 transition-colors">
+                Rakesh Gangani
+              </a>
+            </span>
+            <div className="flex items-center gap-3">
+              <a href="https://linkedin.com/in/rakeshgangani" target="_blank" rel="noopener noreferrer" title="LinkedIn" className="text-gray-400 hover:text-[#0A66C2] transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </a>
+              <a href="mailto:rakeshgangani87@gmail.com" title="rakeshgangani87@gmail.com" className="text-gray-400 hover:text-indigo-600 transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </a>
+              <a href="https://rakeshgangani87.github.io" target="_blank" rel="noopener noreferrer" title="rakeshgangani87.github.io" className="text-gray-400 hover:text-indigo-600 transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </a>
+              <a href="https://github.com/rakeshgangani87" target="_blank" rel="noopener noreferrer" title="GitHub" className="text-gray-400 hover:text-gray-800 transition-colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
       {/* ══════════════════════════════════════════════
           MOBILE PREVIEW PANEL  —  shown on 'preview' tab
       ══════════════════════════════════════════════ */}
-      <div className={`md:hidden flex-col flex-1 min-w-0 bg-gray-50
+      <div className={`md:hidden flex-col flex-1 min-w-0 min-h-0 bg-gray-50
         ${mobileTab !== 'preview' ? 'hidden' : 'flex'}`}>
 
         {/* Header */}
@@ -623,17 +708,37 @@ export default function App() {
         </div>
 
         {/* Signature view */}
-        <div className="flex-1 overflow-auto p-4">
+        <div className="flex-1 overflow-auto bg-[#f3f4f6]">
           {renderResult ? (
             showSource ? (
-              <div className="bg-gray-900 rounded-xl overflow-auto">
+              <div className="h-full bg-gray-900 overflow-auto">
                 <pre className="p-4 text-xs leading-relaxed font-mono text-gray-100 whitespace-pre-wrap break-all select-all">
                   <HighlightedHtml html={renderResult.html} />
                 </pre>
               </div>
             ) : (
-              <div className="bg-white rounded-xl border border-gray-200 overflow-auto p-4">
-                <div dangerouslySetInnerHTML={{ __html: renderResult.html }} />
+              <div className="flex flex-col h-full">
+                {/* Compose chrome */}
+                <div className="flex-shrink-0 bg-white border-b border-gray-200 px-4 py-1.5 space-y-1">
+                  <div className="flex items-center gap-2 text-xs text-gray-400 border-b border-gray-100 pb-1">
+                    <span className="font-medium text-gray-500 w-10">To</span>
+                    <span className="text-gray-300">recipient@example.com</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                    <span className="font-medium text-gray-500 w-10">Subject</span>
+                    <span className="text-gray-300">Re: Follow-up from our meeting</span>
+                  </div>
+                </div>
+                {/* Body area */}
+                <div className="flex-1 bg-white px-4 pt-3 pb-4 overflow-auto">
+                  <p className="text-xs text-gray-300 mb-4" style={{ fontFamily: 'Arial, sans-serif' }}>
+                    Hi there,<br/><br/>
+                    Thanks for your time today. Looking forward to working together.
+                  </p>
+                  <div className="border-t border-gray-200 pt-3 overflow-x-auto">
+                    <div dangerouslySetInnerHTML={{ __html: renderResult.html }} />
+                  </div>
+                </div>
               </div>
             )
           ) : (
@@ -660,7 +765,7 @@ export default function App() {
 
         {/* CTA buttons */}
         {renderResult && (
-          <div className="flex-shrink-0 p-4 bg-white border-t border-gray-200 space-y-2 pb-20">
+          <div className="flex-shrink-0 p-4 bg-white border-t border-gray-200 space-y-2">
             <button
               onClick={handleCopySig}
               className={`w-full py-3.5 text-sm font-bold rounded-xl transition-all ${
@@ -698,7 +803,7 @@ export default function App() {
         )}
 
         {/* ── Mobile footer ───────────────────────── */}
-        <div className="flex-shrink-0 px-5 py-3 border-t border-gray-100 bg-white mb-16">
+        <div className="flex-shrink-0 px-5 py-3 border-t border-gray-100 bg-white">
           <div className="flex items-center justify-between">
             <span className="text-[11px] text-gray-400 leading-tight">
               Built by{' '}
@@ -729,64 +834,6 @@ export default function App() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════════════════
-          MOBILE BOTTOM NAV
-      ══════════════════════════════════════════════ */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 flex">
-        {([
-          {
-            tab: 'templates' as const,
-            label: 'Templates',
-            icon: (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
-              </svg>
-            ),
-            disabled: false,
-          },
-          {
-            tab: 'edit' as const,
-            label: 'Edit',
-            icon: (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-              </svg>
-            ),
-            disabled: !selectedTemplate,
-          },
-          {
-            tab: 'preview' as const,
-            label: 'Preview',
-            icon: (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            ),
-            disabled: !selectedTemplate,
-          },
-        ] as const).map(({ tab, label, icon, disabled }) => (
-          <button
-            key={tab}
-            onClick={() => { if (!disabled) setMobileTab(tab) }}
-            className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-semibold transition-colors ${
-              mobileTab === tab
-                ? 'text-indigo-600'
-                : disabled
-                ? 'text-gray-300 cursor-default'
-                : 'text-gray-400 active:text-gray-600'
-            }`}
-          >
-            {icon}
-            {label}
-            {tab === 'preview' && renderResult && mobileTab !== 'preview' && (
-              <span className="absolute top-2 right-[calc(50%-14px)] w-1.5 h-1.5 rounded-full bg-indigo-500" />
-            )}
-          </button>
-        ))}
-      </nav>
 
     </div>
   )
